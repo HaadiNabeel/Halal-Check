@@ -790,6 +790,85 @@ const halalDatabase = {
 };
 
 /**
+ * Convert plural forms to singular for better matching
+ * @param {string} word - The word to normalize
+ * @returns {string} - Singular form of the word
+ */
+function normalizePlural(word) {
+    const lowerWord = word.toLowerCase();
+
+    // Common irregular plurals
+    const irregulars = {
+        'geese': 'goose',
+        'feet': 'foot',
+        'teeth': 'tooth',
+        'mice': 'mouse',
+        'lice': 'louse',
+        'men': 'man',
+        'women': 'woman',
+        'children': 'child',
+        'oxen': 'ox',
+        'sheep': 'sheep',
+        'deer': 'deer',
+        'fish': 'fish',
+        'shrimp': 'shrimp'
+    };
+
+    // Check irregular plurals first
+    if (irregulars[lowerWord]) {
+        return irregulars[lowerWord];
+    }
+
+    // Words ending in 'ies' -> 'y' (berries -> berry, cherries -> cherry)
+    if (lowerWord.endsWith('ies') && lowerWord.length > 4) {
+        return lowerWord.slice(0, -3) + 'y';
+    }
+
+    // Words ending in 'ves' -> 'f' or 'fe' (knives -> knife, loaves -> loaf)
+    if (lowerWord.endsWith('ves') && lowerWord.length > 4) {
+        // Try 'fe' first (knife, wife)
+        const feSingular = lowerWord.slice(0, -3) + 'fe';
+        const fSingular = lowerWord.slice(0, -3) + 'f';
+        // Return the one that exists in database, or default to 'f'
+        return fSingular;
+    }
+
+    // Words ending in 'ses' -> 's' (glasses -> glass)
+    if (lowerWord.endsWith('ses') && lowerWord.length > 4) {
+        return lowerWord.slice(0, -2);
+    }
+
+    // Words ending in 'xes' -> 'x' (boxes -> box)
+    if (lowerWord.endsWith('xes') && lowerWord.length > 4) {
+        return lowerWord.slice(0, -2);
+    }
+
+    // Words ending in 'ches' -> 'ch' (peaches -> peach)
+    if (lowerWord.endsWith('ches') && lowerWord.length > 5) {
+        return lowerWord.slice(0, -2);
+    }
+
+    // Words ending in 'shes' -> 'sh' (dishes -> dish)
+    if (lowerWord.endsWith('shes') && lowerWord.length > 5) {
+        return lowerWord.slice(0, -2);
+    }
+
+    // Words ending in 'oes' -> 'o' (tomatoes -> tomato, potatoes -> potato)
+    if (lowerWord.endsWith('oes') && lowerWord.length > 4) {
+        return lowerWord.slice(0, -2);
+    }
+
+    // Words ending in 's' (most common case)
+    if (lowerWord.endsWith('s') && lowerWord.length > 2) {
+        return lowerWord.slice(0, -1);
+    }
+
+    // Return original if no plural pattern matched
+    return lowerWord;
+}
+
+/**
+
  * Calculate Levenshtein distance between two strings (for fuzzy matching)
  * @param {string} str1 - First string
  * @param {string} str2 - Second string
@@ -866,6 +945,7 @@ function findClosestMatch(input) {
 function checkHalalStatus(foodItem) {
     const normalizedFood = foodItem.toLowerCase().trim();
 
+    // Try direct lookup first
     // Check Halal
     if (halalDatabase.halal[normalizedFood]) {
         return {
@@ -896,6 +976,42 @@ function checkHalalStatus(foodItem) {
         };
     }
 
+    // If not found, try singular form (for plurals)
+    const singularForm = normalizePlural(normalizedFood);
+
+    // Only try singular if it's different from the original
+    if (singularForm !== normalizedFood) {
+        // Check Halal with singular
+        if (halalDatabase.halal[singularForm]) {
+            return {
+                status: 'halal',
+                food: foodItem,
+                reason: halalDatabase.halal[singularForm].reason,
+                details: halalDatabase.halal[singularForm].details || null
+            };
+        }
+
+        // Check Haram with singular
+        if (halalDatabase.haram[singularForm]) {
+            return {
+                status: 'haram',
+                food: foodItem,
+                reason: halalDatabase.haram[singularForm].reason,
+                details: halalDatabase.haram[singularForm].details || null
+            };
+        }
+
+        // Check Mushbooh with singular
+        if (halalDatabase.mushbooh[singularForm]) {
+            return {
+                status: 'mushbooh',
+                food: foodItem,
+                reason: halalDatabase.mushbooh[singularForm].reason,
+                details: halalDatabase.mushbooh[singularForm].details || null
+            };
+        }
+    }
+
     // Not found in database
     return {
         status: 'unknown',
@@ -904,3 +1020,4 @@ function checkHalalStatus(foodItem) {
         details: 'Common haram ingredients to watch for: Pork and derivatives, Alcohol, Non-zabiha meat, Gelatin (unless halal-certified), Carmine/E120, Animal-derived enzymes or emulsifiers. When in doubt, avoid or seek halal certification.'
     };
 }
+
