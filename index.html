@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check if your food is Halal, Haram, or Mushbooh with detailed explanations. Fast and easy halal food verification.">
+    <title>Halal Check - Verify Food Status Instantly</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🌙</span>
+                    <span class="logo-text">Halal Check</span>
+                </h1>
+                <p class="tagline">Verify your food instantly</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <h2 class="search-title">Is it Halal?</h2>
+                    <p class="search-subtitle">Enter a food item or ingredient to check its status</p>
+                    
+                    <form id="halal-check-form" class="search-form">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="food-input" 
+                                class="food-input" 
+                                placeholder="e.g., Chicken, Gelatin, E120..."
+                                autocomplete="off"
+                                required
+                            >
+                            <button type="submit" class="search-button" id="search-button">
+                                <span class="button-text">Check Status</span>
+                                <span class="button-icon">→</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <div class="results-container">
+                    <div class="result-card" id="result-card">
+                        <div class="result-header">
+                            <div class="result-icon" id="result-icon">
+                                <!-- Icon will be injected by JS -->
+                            </div>
+                            <div class="result-info">
+                                <h3 class="result-food-name" id="result-food-name"><!-- Food name --></h3>
+                                <div class="result-status-badge" id="result-status-badge">
+                                    <!-- Status badge -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-body">
+                            <h4 class="result-explanation-title">Why?</h4>
+                            <p class="result-explanation" id="result-explanation">
+                                <!-- Explanation text -->
+                            </p>
+                            
+                            <div class="result-details" id="result-details">
+                                <!-- Additional details if any -->
+                            </div>
+                        </div>
+
+                        <button class="check-another-button" id="check-another-button">
+                            Check Another Item
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Cards -->
+            <section class="info-section">
+                <div class="info-cards">
+                    <div class="info-card halal-card">
+                        <div class="info-card-icon">✓</div>
+                        <h3 class="info-card-title">Halal</h3>
+                        <p class="info-card-description">Permissible and lawful according to Islamic law</p>
+                    </div>
+                    
+                    <div class="info-card haram-card">
+                        <div class="info-card-icon">✗</div>
+                        <h3 class="info-card-title">Haram</h3>
+                        <p class="info-card-description">Forbidden and not permissible in Islam</p>
+                    </div>
+                    
+                    <div class="info-card mushbooh-card">
+                        <div class="info-card-icon">?</div>
+                        <h3 class="info-card-title">Mushbooh</h3>
+                        <p class="info-card-description">Doubtful or questionable - requires verification</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">Built with care for the Muslim community 💚</p>
+            <p class="footer-disclaimer">This tool provides general guidance. Always verify with certified halal authorities when in doubt.</p>
+        </footer>
+    </div>
+
+    <script src="scripts/halal-logic.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
