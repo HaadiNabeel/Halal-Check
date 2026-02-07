@@ -87,6 +87,19 @@ function handleSubmit(e) {
         // Check halal status
         const result = checkHalalStatus(foodItem);
 
+        // If unknown, check for typos and suggest correction
+        if (result.status === 'unknown') {
+            const suggestion = findClosestMatch(foodItem);
+
+            if (suggestion) {
+                // Show "Did you mean?" suggestion
+                showSuggestion(foodItem, suggestion.match);
+                searchButton.disabled = false;
+                searchButton.querySelector('.button-text').textContent = 'Check Status';
+                return;
+            }
+        }
+
         // Display result
         displayResult(result);
 
@@ -95,6 +108,70 @@ function handleSubmit(e) {
         searchButton.querySelector('.button-text').textContent = 'Check Status';
     }, 300);
 }
+
+/**
+ * Show "Did you mean?" suggestion
+ * @param {string} originalInput - What the user typed
+ * @param {string} suggestion - Suggested correction
+ */
+function showSuggestion(originalInput, suggestion) {
+    // Update result card to show suggestion
+    resultFoodName.textContent = originalInput;
+
+    // Update icon to question mark
+    resultIcon.textContent = '?';
+    resultIcon.className = 'result-icon mushbooh';
+
+    // Update status badge
+    resultStatusBadge.textContent = 'Not Found';
+    resultStatusBadge.className = 'result-status-badge mushbooh';
+
+    // Update explanation with suggestion
+    resultExplanation.innerHTML = `
+        We couldn't find "<strong>${originalInput}</strong>" in our database.<br><br>
+        Did you mean "<strong>${suggestion}</strong>"?
+    `;
+
+    // Create suggestion buttons
+    resultDetails.innerHTML = `
+        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="suggestion-yes-button" id="suggestion-yes-button" style="flex: 1; min-width: 200px;">
+                Yes, check "${suggestion}"
+            </button>
+            <button class="suggestion-no-button" id="suggestion-no-button" style="flex: 1; min-width: 200px;">
+                That's not what I said
+            </button>
+        </div>
+    `;
+    resultDetails.style.display = 'block';
+
+    // Show results section
+    resultsSection.style.display = 'block';
+
+    // Scroll to results
+    setTimeout(() => {
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+
+    // Add event listeners to suggestion buttons
+    const yesButton = document.getElementById('suggestion-yes-button');
+    const noButton = document.getElementById('suggestion-no-button');
+
+    yesButton.addEventListener('click', () => {
+        // Check the suggested item
+        const result = checkHalalStatus(suggestion);
+        displayResult(result);
+    });
+
+    noButton.addEventListener('click', () => {
+        // Go back to search with original input
+        resultsSection.style.display = 'none';
+        foodInput.value = originalInput;
+        foodInput.focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
 
 /**
  * Handle "Check Another" button click

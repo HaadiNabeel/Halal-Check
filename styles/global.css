@@ -3,30 +3,30 @@
     --color-primary: hsl(160, 84%, 39%);
     --color-primary-light: hsl(160, 84%, 45%);
     --color-primary-dark: hsl(160, 84%, 30%);
-    
+
     --color-halal: hsl(142, 71%, 45%);
     --color-halal-bg: hsl(142, 71%, 95%);
     --color-halal-border: hsl(142, 71%, 85%);
-    
+
     --color-haram: hsl(0, 84%, 60%);
     --color-haram-bg: hsl(0, 84%, 96%);
     --color-haram-border: hsl(0, 84%, 88%);
-    
+
     --color-mushbooh: hsl(38, 92%, 50%);
     --color-mushbooh-bg: hsl(38, 92%, 95%);
     --color-mushbooh-border: hsl(38, 92%, 85%);
-    
+
     --color-bg-primary: hsl(220, 26%, 14%);
     --color-bg-secondary: hsl(220, 26%, 18%);
     --color-bg-tertiary: hsl(220, 26%, 22%);
-    
+
     --color-text-primary: hsl(0, 0%, 98%);
     --color-text-secondary: hsl(0, 0%, 75%);
     --color-text-muted: hsl(0, 0%, 55%);
-    
+
     --color-border: hsl(220, 26%, 28%);
     --color-border-light: hsl(220, 26%, 32%);
-    
+
     /* Spacing */
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
@@ -34,7 +34,7 @@
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
     --spacing-2xl: 4rem;
-    
+
     /* Typography */
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-size-xs: 0.75rem;
@@ -45,21 +45,21 @@
     --font-size-2xl: 1.5rem;
     --font-size-3xl: 2rem;
     --font-size-4xl: 2.5rem;
-    
+
     /* Border Radius */
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-xl: 1.5rem;
     --radius-full: 9999px;
-    
+
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
     --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.3);
-    
+
     /* Transitions */
     --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -382,6 +382,53 @@ body {
     box-shadow: var(--shadow-md);
 }
 
+/* Suggestion Buttons */
+.suggestion-yes-button,
+.suggestion-no-button {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    font-family: var(--font-family);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 2px solid;
+}
+
+.suggestion-yes-button {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.suggestion-yes-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.suggestion-yes-button:active {
+    transform: translateY(0);
+}
+
+.suggestion-no-button {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+}
+
+.suggestion-no-button:hover {
+    background: var(--color-bg-primary);
+    border-color: var(--color-text-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.suggestion-no-button:active {
+    transform: translateY(0);
+}
+
+
 /* Info Section */
 .info-section {
     margin-bottom: var(--spacing-2xl);
@@ -465,6 +512,7 @@ body {
         opacity: 0;
         transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -476,6 +524,7 @@ body {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -487,6 +536,7 @@ body {
         opacity: 0;
         transform: scale(0.95);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -498,26 +548,26 @@ body {
     .logo {
         font-size: var(--font-size-3xl);
     }
-    
+
     .search-title {
         font-size: var(--font-size-2xl);
     }
-    
+
     .input-wrapper {
         flex-direction: column;
     }
-    
+
     .food-input,
     .search-button {
         width: 100%;
     }
-    
+
     .result-header {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
-    
+
     .info-cards {
         grid-template-columns: 1fr;
     }

@@ -790,6 +790,75 @@ const halalDatabase = {
 };
 
 /**
+ * Calculate Levenshtein distance between two strings (for fuzzy matching)
+ * @param {string} str1 - First string
+ * @param {string} str2 - Second string
+ * @returns {number} - Edit distance
+ */
+function levenshteinDistance(str1, str2) {
+    const len1 = str1.length;
+    const len2 = str2.length;
+    const matrix = [];
+
+    // Initialize matrix
+    for (let i = 0; i <= len1; i++) {
+        matrix[i] = [i];
+    }
+    for (let j = 0; j <= len2; j++) {
+        matrix[0][j] = j;
+    }
+
+    // Fill matrix
+    for (let i = 1; i <= len1; i++) {
+        for (let j = 1; j <= len2; j++) {
+            if (str1[i - 1] === str2[j - 1]) {
+                matrix[i][j] = matrix[i - 1][j - 1];
+            } else {
+                matrix[i][j] = Math.min(
+                    matrix[i - 1][j - 1] + 1, // substitution
+                    matrix[i][j - 1] + 1,     // insertion
+                    matrix[i - 1][j] + 1      // deletion
+                );
+            }
+        }
+    }
+
+    return matrix[len1][len2];
+}
+
+/**
+ * Find closest matching food item in database
+ * @param {string} input - User input
+ * @returns {Object|null} - Best match or null
+ */
+function findClosestMatch(input) {
+    const normalizedInput = input.toLowerCase().trim();
+    let bestMatch = null;
+    let bestDistance = Infinity;
+    const maxDistance = 3; // Maximum edit distance to consider
+
+    // Get all items from database
+    const allItems = [
+        ...Object.keys(halalDatabase.halal),
+        ...Object.keys(halalDatabase.haram),
+        ...Object.keys(halalDatabase.mushbooh)
+    ];
+
+    // Find closest match
+    for (const item of allItems) {
+        const distance = levenshteinDistance(normalizedInput, item);
+
+        // Only consider if distance is reasonable
+        if (distance < bestDistance && distance <= maxDistance && distance > 0) {
+            bestDistance = distance;
+            bestMatch = item;
+        }
+    }
+
+    return bestMatch ? { match: bestMatch, distance: bestDistance } : null;
+}
+
+/**
  * Check if a food item is Halal, Haram, or Mushbooh
  * @param {string} foodItem - The food item to check
  * @returns {Object} - Status and reason
