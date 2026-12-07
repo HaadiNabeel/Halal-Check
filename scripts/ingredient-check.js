@@ -12,11 +12,31 @@
 //      match wins for that ingredient.
 //   5. The worst ingredient decides the overall verdict.
 //
-// Uses checkHalalStatus() from halal-logic.js as a fallback for single words.
+// Words no rule covers are looked up in data/ingredients.json (IngredientDB).
 // Explanations come from EXPLAIN in explain.js.
 
 // Severity order: higher = worse.
-const SEVERITY = { halal: 0, unknown: 1, mushboohMinor: 2, mushbooh: 3, haram: 4 };
+const SEVERITY = { halal: 0, unknown: 1, mushboohMinor: 2, conditional: 3, mushbooh: 3, haram: 4 };
+
+// Which sources (ids in data/ingredients.json) back each kind of reason.
+const REASON_REFS = {
+    pork: ['quran-2-173'], porkHidden: ['quran-2-173'], porkGelatin: ['quran-2-173'], lard: ['quran-2-173'], blood: ['quran-2-173'],
+    alcohol: ['quran-5-90'], cookingAlcohol: ['quran-5-90'], ethanol: ['quran-5-90'],
+    insect: ['ibn-majah-3314', 'hanafi-insects'], insectFood: ['ibn-majah-3314', 'hanafi-insects'], dealcoholized: ['quran-5-90'], shellac: ['additive-origin'],
+    shellfishHanafi: ['hanafi-seafood'], shrimpDisputed: ['hanafi-seafood'],
+    fish: ['quran-5-96', 'hanafi-seafood'], fishGelatin: ['quran-5-96'],
+    meat: ['zabiha-standard', 'quran-6-121'], beefGelatin: ['zabiha-standard'], kosherGelatin: ['zabiha-standard'],
+    animalFat: ['zabiha-standard'], collagen: ['zabiha-standard', 'additive-origin'], halalMeat: ['zabiha-standard'],
+    gelatinUnknown: ['additive-origin', 'quran-2-173'],
+    rennet: ['hanafi-rennet'], enzymes: ['hanafi-rennet', 'additive-origin'], whey: ['hanafi-rennet'],
+    vanillaExtract: ['hanafi-alcohol-flavoring'], vinegar: ['muslim-2051'],
+    eNumberAnimal: ['additive-origin'], cysteine: ['additive-origin'], boneChar: ['additive-origin'], naturalFlavor: ['additive-origin'],
+    plain: ['default-permissible'], plantGelling: ['default-permissible'], microbialRennet: ['default-permissible'],
+    eNumberSafe: ['default-permissible'], sugarAlcohol: ['default-permissible'], nonAlcoholic: ['default-permissible']
+};
+
+// Reasons that mean "this is meat or comes from a slaughtered animal".
+const MEAT_REASONS = new Set(['meat', 'animalFat', 'halalMeat']);
 
 const HALAL_WORD = /\b(halal|zabiha|zabihah|dhabiha)\b/;
 
@@ -28,34 +48,38 @@ const HALAL_WORD = /\b(halal|zabiha|zabihah|dhabiha)\b/;
 //   context - optional list of { when, status, why } checked first; lets
 //             "fish gelatin" or "halal beef" get a different answer
 //   certOk  - true if a halal certification on the label clears the doubt
-//   sources - possible sources, shown for E-numbers
+//   origins - where an additive can come from, shown for E-numbers
 //   final   - stop checking other rules if this one matches (used for
 //             look-alikes such as "wine vinegar" or "root beer")
 const RULES = [
     // ---------- Things that are fine even though they contain a scary word ----------
-    { match: /\b(root|ginger|birch) beer\b|\bnon[- ]?alcoholic\b|\bbeer[- ]?free\b/, status: 'halal', why: 'nonAlcoholic', final: true },
+    { match: /\b(root|ginger|birch) beer\b|\bginger ale\b|\bbeer[- ]?free\b/, status: 'halal', why: 'nonAlcoholic', final: true },
+    { match: /\b(non[- ]?alcoholic|alcohol[- ]free|de-?alcoholi[sz]ed|0\.0%?) (beer|wine|champagne|sparkling wine|cider)\b/, status: 'mushbooh', why: 'dealcoholized', final: true },
+    { match: /\bblood oranges?\b/, status: 'halal', why: 'plain', final: true },
+    { match: /\blocust bean\b/, status: 'halal', why: 'plantGelling', final: true },
+    { match: /\b(crickets?|cricket (flour|powder|protein)|mealworms?|grasshoppers?|silkworms?|insects?|insect (flour|protein)|ants?|larvae|grubs?|black soldier fly)\b/, status: 'haram', why: 'insectFood' },
     { match: /\bvinegar\b/, status: 'halal', why: 'vinegar', final: true },
     { match: /\bsugar alcohols?\b|\b(sorbitol|maltitol|xylitol|erythritol|mannitol|isomalt|lactitol)\b/, status: 'halal', why: 'sugarAlcohol', final: true },
     { match: /\b(cetyl|stearyl|cetearyl|benzyl) alcohol\b/, status: 'halal', why: 'plain', final: true },
 
     // ---------- Gelatin and collagen (context decides) ----------
     {
-        match: /\bgelatine?\b|\be ?441\b/, status: 'mushbooh', why: 'gelatinUnknown', certOk: true,
+        match: /\bgelatine?\b|\be ?441\b/, status: 'mushbooh', why: 'gelatinUnknown', certOk: true, meatLike: true,
         context: [
             { when: /\b(pork|porcine|pig|swine)\b/, status: 'haram', why: 'porkGelatin' },
             { when: /\b(fish|marine|tilapia|cod|isinglass)\b/, status: 'halal', why: 'fishGelatin' },
-            { when: HALAL_WORD, status: 'halal', why: 'halalMeat' },
+            { when: HALAL_WORD, status: 'mushbooh', why: 'halalMeat' },
             { when: /\b(agar|vegan|vegetable|plant|pectin|carrageenan)\b/, status: 'halal', why: 'plantGelling' },
             { when: /\bkosher\b/, status: 'mushbooh', why: 'kosherGelatin' },
             { when: /\b(beef|bovine|cow|cattle)\b/, status: 'mushbooh', why: 'beefGelatin' }
         ]
     },
     {
-        match: /\bcollagen\b/, status: 'mushbooh', why: 'collagen', certOk: true,
+        match: /\bcollagen\b/, status: 'mushbooh', why: 'collagen', certOk: true, meatLike: true,
         context: [
             { when: /\b(pork|porcine|pig)\b/, status: 'haram', why: 'porkGelatin' },
             { when: /\b(fish|marine)\b/, status: 'halal', why: 'fishGelatin' },
-            { when: HALAL_WORD, status: 'halal', why: 'halalMeat' }
+            { when: HALAL_WORD, status: 'mushbooh', why: 'halalMeat' }
         ]
     },
     { match: /\b(agar|agar[- ]agar|pectin|carrageenan|alginate|e ?40[0-7])\b/, status: 'halal', why: 'plantGelling' },
@@ -67,7 +91,7 @@ const RULES = [
       context: [{ when: /\blard\b/, status: 'haram', why: 'lard' }] },
     { match: /\b(pepperoni|salami|chorizo|mortadella|bratwurst|kielbasa)\b/, status: 'haram', why: 'porkHidden',
       context: [
-          { when: HALAL_WORD, status: 'halal', why: 'halalMeat' },
+          { when: HALAL_WORD, status: 'mushbooh', why: 'halalMeat' },
           { when: /\b(beef|turkey|chicken)\b/, status: 'mushbooh', why: 'meat' }
       ] },
 
@@ -93,14 +117,14 @@ const RULES = [
 
     // ---------- Fats ----------
     { match: /\b(tallow|suet|animal fat|animal shortening|beef fat|chicken fat|mutton fat|dripping|schmaltz)\b/,
-      status: 'mushbooh', why: 'animalFat', certOk: true,
-      context: [{ when: HALAL_WORD, status: 'halal', why: 'halalMeat' }] },
+      status: 'mushbooh', why: 'animalFat', certOk: true, meatLike: true,
+      context: [{ when: HALAL_WORD, status: 'mushbooh', why: 'halalMeat' }] },
 
     // ---------- Meat ----------
     { match: /\b(beef|chicken|turkey|lamb|mutton|goat|veal|duck|meat|poultry|venison|bison|broth|stock|bouillon|sausage|hot dog|frankfurter|bologna|jerky|gravy)\b/,
       unless: /\b(vegetable|veggie|mushroom|plant[- ]based|meatless|vegan) (broth|stock|bouillon|sausage|meat)\b|\b(no|without) meat\b/,
-      status: 'mushbooh', why: 'meat', certOk: true,
-      context: [{ when: HALAL_WORD, status: 'halal', why: 'halalMeat' }] },
+      status: 'mushbooh', why: 'meat', certOk: true, meatLike: true,
+      context: [{ when: HALAL_WORD, status: 'mushbooh', why: 'halalMeat' }] },
 
     // ---------- Cheese-making ----------
     { match: /\b(microbial|vegetable|plant|non[- ]animal|fermentation[- ]produced|fungal) (rennet|enzymes?)\b/, status: 'halal', why: 'microbialRennet' },
@@ -112,23 +136,23 @@ const RULES = [
 
     // ---------- Additives that can be animal-based ----------
     { match: /\bmono-?\s*(and|&)?\s*-?\s*di-?\s*glycerides\b|\bmonoglycerides\b|\bdiglycerides\b|\be ?47[01]\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['vegetable oils (fine)', 'animal fat, sometimes pork'], context: [{ when: /\b(vegetable|soy|palm|plant|sunflower|canola)\b/, status: 'halal', why: 'eNumberSafe' }] },
+      origins: ['vegetable oils (fine)', 'animal fat, sometimes pork'], context: [{ when: /\b(vegetable|soy|palm|plant|sunflower|canola)\b/, status: 'halal', why: 'eNumberSafe' }] },
     { match: /\be ?472[a-f]?\b|\b(datem|diacetyl tartaric acid esters?)\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['vegetable oils (fine)', 'animal fat, sometimes pork'], context: [{ when: /\b(vegetable|soy|palm|plant)\b/, status: 'halal', why: 'eNumberSafe' }] },
+      origins: ['vegetable oils (fine)', 'animal fat, sometimes pork'], context: [{ when: /\b(vegetable|soy|palm|plant)\b/, status: 'halal', why: 'eNumberSafe' }] },
     { match: /\b(glycerin|glycerine|glycerol|e ?422)\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['vegetable oils (fine)', 'animal fat, sometimes pork'], context: [{ when: /\b(vegetable|plant|soy|palm)\b/, status: 'halal', why: 'eNumberSafe' }] },
+      origins: ['vegetable oils (fine)', 'animal fat, sometimes pork'], context: [{ when: /\b(vegetable|plant|soy|palm)\b/, status: 'halal', why: 'eNumberSafe' }] },
     { match: /\b(sodium|calcium) stearoyl[- ]?(2[- ])?lactylate\b|\be ?48[12]\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['vegetable oils (fine)', 'animal fat'] },
+      origins: ['vegetable oils (fine)', 'animal fat'] },
     { match: /\b(stearic acid|magnesium stearate|calcium stearate|e ?570|e ?572|e ?470[ab]?)\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['vegetable oils (fine)', 'animal fat'], context: [{ when: /\b(vegetable|plant|palm)\b/, status: 'halal', why: 'eNumberSafe' }] },
+      origins: ['vegetable oils (fine)', 'animal fat'], context: [{ when: /\b(vegetable|plant|palm)\b/, status: 'halal', why: 'eNumberSafe' }] },
     { match: /\b(polysorbate ?\d*|sorbitan \w+|e ?43[2-6]|e ?49[1-5])\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['vegetable fatty acids (fine)', 'animal fat'] },
+      origins: ['vegetable fatty acids (fine)', 'animal fat'] },
     { match: /\b(disodium (inosinate|guanylate|5'?-?ribonucleotides)|e ?6(27|31|35))\b/, status: 'mushbooh', why: 'eNumberAnimal', certOk: true,
-      sources: ['yeast or tapioca fermentation (fine)', 'fish (fine)', 'meat, sometimes pork'] },
+      origins: ['yeast or tapioca fermentation (fine)', 'fish (fine)', 'meat, sometimes pork'] },
     { match: /\b(l-?cysteine|cysteine|e ?920)\b/, status: 'mushbooh', why: 'cysteine', certOk: true },
     { match: /\b(bone phosphate|bone char|e ?542)\b/, status: 'mushbooh', why: 'boneChar', certOk: true },
     { match: /\b(vegetable carbon|e ?153)\b/, status: 'mushboohMinor', why: 'boneChar', certOk: true },
-    { match: /\b(lecithin|e ?322)\b/, status: 'halal', why: 'eNumberSafe', sources: ['soy or sunflower (fine)', 'eggs (fine)'] },
+    { match: /\b(lecithin|e ?322)\b/, status: 'halal', why: 'eNumberSafe', origins: ['soy or sunflower (fine)', 'eggs (fine)'] },
 
     // ---------- Flavors ----------
     { match: /\b(natural (and artificial )?flavou?rs?|natural flavou?ring|flavou?rings?|natural smoke flavou?r)\b/, unless: /\bsmoke\b/,
@@ -159,11 +183,19 @@ const SAFE_WORDS = new RegExp('\\b(' + [
 const NEGATION_PATTERNS = [
     /\b(pork|alcohol|gelatine?|lard|meat|animal|porcine)[- ]free\b/gi,
     /\b(no|without|free (of|from)|contains no|does not contain|zero|0%) (added )?(pork|alcohol|gelatine?|lard|meat|animal (products|ingredients|fat)|ethanol)\b/gi,
-    /\bnon[- ]?alcoholic\b/gi,
-    /\balcohol[- ]free\b/gi
+    /\bnon[- ]?alcoholic\b(?!\s+(beer|wine|champagne|sparkling|cider))/gi,
+    /\balcohol[- ]free\b(?!\s+(beer|wine|champagne|sparkling|cider))/gi
 ];
 
-const CERT_PATTERNS = /\b(certified halal|halal[- ]certified|halal certification|halal certificate|halal approved|zabiha|zabihah|dhabiha|ifanca|crescent[- ]m|isna halal|isa halal|hfsaa|hms certified|halal monitoring|american halal foundation|ahf halal|halal food council)\b/i;
+// "Not certified halal" and similar must never count as a certification.
+const NOT_CERT_PATTERN = /\b(not|non|no|isn'?t|without)[- ](certified[- ])?halal([- ]certified)?\b/gi;
+
+// Only HMS is treated as covering meat (hand slaughter only). Other halal
+// logos clear doubts about additives and flavors, but not about meat or
+// gelatin, because they allow stunning or publish no hand-slaughter rule.
+const ZABIHA_CERT_PATTERN = /\b(hms|halal monitoring)\b/i;
+
+const CERT_PATTERNS = /\b(certified halal|halal[- ]certified|halal certification|halal certificate|halal approved|ifanca|crescent[- ]m|isna halal|isa halal|hfsaa|hms|hms certified|halal monitoring|american halal foundation|ahf halal|halal food council)\b/i;
 
 /**
  * Split a label into top-level ingredients. Text inside (brackets) or
@@ -192,6 +224,7 @@ function splitIngredients(text) {
             .replace(/^\s*(ingredients?|contains|may contain|made with|less than)\s*:?/i, '')
             .replace(/\b(contains )?(\d+(\.\d+)?%|two percent) or less of( the following)?:?/gi, '')
             .replace(/\band\/or\b/gi, ',')
+            .trim()
             .replace(/[.*†‡]+$/g, '')
             .trim())
         .flatMap(p => (/^[^()]*,/.test(p) ? p.split(',') : [p]))
@@ -236,32 +269,40 @@ function checkOneIngredient(raw, certified, inherited = '') {
             if (hit) { status = hit.status; why = hit.why; }
         }
         let clearedByCert = false;
-        if (certified && rule.certOk && (status === 'mushbooh' || status === 'mushboohMinor')) {
+        if (certified && rule.certOk && (status === 'mushbooh' || status === 'mushboohMinor')
+            && (!rule.meatLike || certified === 'zabiha')) {
             status = 'halal';
             clearedByCert = true;
         }
-        const candidate = { term: name, status, why, sources: rule.sources || null, clearedByCert };
+        const candidate = { term: name, status, why, origins: rule.origins || null, clearedByCert, meatLike: Boolean(rule.meatLike), isMeat: MEAT_REASONS.has(why) || MEAT_REASONS.has(rule.why) };
         if (rule.final) return candidate;
         if (!best || SEVERITY[candidate.status] > SEVERITY[best.status]) best = candidate;
     }
     if (best) return best;
 
-    // Not covered by a rule. Is it a common harmless ingredient?
-    if (SAFE_WORDS.test(text)) {
-        return { term: name, status: 'halal', why: 'plain', sources: null };
-    }
-
-    // Last try: the single-word database in halal-logic.js.
-    if (typeof checkHalalStatus === 'function') {
-        const plainName = text.replace(/[([{].*$/s, '').trim();
-        const res = checkHalalStatus(plainName);
-        if (res && res.status !== 'unknown') {
-            const status = res.status === 'mushbooh' && certified ? 'halal' : res.status;
-            return { term: name, status, why: 'halalDb', reason: res.reason, sources: null };
+    // Not covered by a rule. Is it in the ingredient database?
+    const plainName = text.replace(/[([{].*$/s, '').trim();
+    const entry = typeof IngredientDB !== 'undefined' ? IngredientDB.lookup(plainName) : null;
+    if (entry) {
+        let status = entry.status;
+        let clearedByCert = false;
+        const meatLike = entry.category === 'meat and poultry' || /gelatin/.test(entry.category) || entry.status === 'conditional';
+        if (certified && (status === 'mushbooh' || status === 'conditional') && (!meatLike || certified === 'zabiha')) {
+            status = 'halal'; clearedByCert = true;
         }
+        return {
+            term: name, status, why: 'db', reason: entry.why, details: entry.details || '',
+            refs: entry.sources || [], origins: null, clearedByCert, meatLike,
+            isMeat: entry.category === 'meat and poultry'
+        };
     }
 
-    return { term: name, status: 'unknown', why: 'unknown', sources: null };
+    // Is it a common harmless ingredient?
+    if (SAFE_WORDS.test(text)) {
+        return { term: name, status: 'halal', why: 'plain', origins: null };
+    }
+
+    return { term: name, status: 'unknown', why: 'unknown', origins: null };
 }
 
 function worstOf(results) {
@@ -290,26 +331,35 @@ function checkIngredientLabel(labelText) {
     }
     if (negations.length) notes.push(EXPLAIN.notes.negation([...new Set(negations)]));
 
-    // 2. Halal certification mentioned?
+    // 2. Halal certification mentioned? ("not certified halal" doesn't count.)
+    let saysNotCertified = false;
+    text = text.replace(NOT_CERT_PATTERN, () => { saysNotCertified = true; return ' '; });
+    if (saysNotCertified) notes.push(EXPLAIN.notes.notCertified);
     const certMatch = text.match(CERT_PATTERNS);
-    const certified = Boolean(certMatch);
+    // false, 'zabiha' (HMS: covers meat too) or 'other' (covers additives only)
+    const certified = certMatch ? (ZABIHA_CERT_PATTERN.test(text) ? 'zabiha' : 'other') : false;
     if (certified) {
         notes.push(EXPLAIN.notes.certified(certMatch[0]));
+        if (certified === 'other') notes.push(EXPLAIN.notes.certNotForMeat);
         // Remove the certification phrase so "halal" doesn't become an ingredient.
         text = text.replace(/[^,.;]*\b(certified halal|halal[- ]certified|halal certification|halal certificate)\b[^,.;]*/gi, ' ');
     }
 
     // 3 + 4. Split and check each ingredient.
     const items = splitIngredients(text)
-        .filter(part => !(certified && CERT_PATTERNS.test(part) && !/[(]/.test(part) && part.split(' ').length > 3))
+        // Drop the certification sentence itself ("Certified by HMS ...").
+        .filter(part => !(certified && (CERT_PATTERNS.test(part) || /^certified\b/i.test(part))))
         .map(part => {
         const result = checkOneIngredient(part, certified);
         const template = EXPLAIN.reasons[result.why] || EXPLAIN.reasons.unknown;
         result.explanation = fillTemplate(template, {
             term: result.term,
-            sources: result.sources ? result.sources.join(', ') : '',
+            origins: result.origins ? result.origins.join(', ') : '',
             reason: result.reason || ''
         });
+        if (result.details) result.explanation += ' ' + result.details;
+        if (result.clearedByCert) result.explanation = EXPLAIN.notes.coveredByCert + ' ' + result.explanation;
+        if (!result.refs) result.refs = REASON_REFS[result.why] || [];
         return result;
     });
 
@@ -324,7 +374,7 @@ function checkIngredientLabel(labelText) {
 
     // 5. Overall verdict.
     const haram = unique.filter(i => i.status === 'haram');
-    const doubtful = unique.filter(i => i.status === 'mushbooh');
+    const doubtful = unique.filter(i => i.status === 'mushbooh' || i.status === 'conditional');
     const minor = unique.filter(i => i.status === 'mushboohMinor');
     const unknown = unique.filter(i => i.status === 'unknown');
     const known = unique.length - unknown.length;
@@ -336,6 +386,9 @@ function checkIngredientLabel(labelText) {
     if (haram.length) {
         verdict = 'haram'; badge = 'Haram';
         summary = EXPLAIN.verdict.haram(haram.map(i => i.term));
+    } else if (doubtful.length && doubtful.every(i => i.isMeat)) {
+        verdict = 'mushbooh'; badge = 'Needs zabiha certification';
+        summary = EXPLAIN.verdict.meat(doubtful.map(i => i.term));
     } else if (doubtful.length) {
         verdict = 'mushbooh'; badge = 'Mushbooh';
         summary = EXPLAIN.verdict.mushbooh(doubtful.map(i => i.term));
@@ -353,10 +406,16 @@ function checkIngredientLabel(labelText) {
         summary = EXPLAIN.verdict.halal();
     }
 
+    // HMS covered the meat or gelatin: say "likely", matching the places list.
+    if (verdict === 'halal' && certified === 'zabiha' && unique.some(i => i.clearedByCert && i.meatLike)) {
+        badge = 'Likely zabiha (HMS)';
+        summary = EXPLAIN.verdict.hmsMeat;
+    }
+
     // Sort worst first so the important items are at the top.
     unique.sort((a, b) => SEVERITY[b.status] - SEVERITY[a.status]);
 
-    return { verdict, badge, summary, notes, items: unique, certified };
+    return { verdict, badge, summary, notes, items: unique, certified, hasMeat: unique.some(i => i.isMeat && i.status !== 'haram') };
 }
 
 // Let Node load this file for tests.

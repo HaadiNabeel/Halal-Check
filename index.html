@@ -58,7 +58,7 @@
                 </div>
 
                 <div class="section-grid">
-                    <!-- Single ingredient (handled by app.js) -->
+                    <!-- Single ingredient (handled by sections.js) -->
                     <div class="search-container compact">
                         <h3 class="panel-title">One ingredient</h3>
                         <form id="halal-check-form" class="search-form">
@@ -66,7 +66,7 @@
                                 <input type="text" id="food-input" class="food-input"
                                     placeholder="e.g., Chicken, Gelatin, E120..." autocomplete="off" required>
                                 <button type="submit" class="search-button" id="search-button">
-                                    <span class="button-text">Check Status</span>
+                                    <span class="button-text">Check</span>
                                     <span class="button-icon">→</span>
                                 </button>
                             </div>
@@ -91,26 +91,8 @@
                     </div>
                 </div>
 
-                <!-- Single-ingredient result (filled by app.js) -->
-                <div class="results-section" id="results-section" style="display: none;">
-                    <div class="results-container">
-                        <div class="result-card" id="result-card">
-                            <div class="result-header">
-                                <div class="result-icon" id="result-icon"></div>
-                                <div class="result-info">
-                                    <h3 class="result-food-name" id="result-food-name"></h3>
-                                    <div class="result-status-badge" id="result-status-badge"></div>
-                                </div>
-                            </div>
-                            <div class="result-body">
-                                <h4 class="result-explanation-title">Why?</h4>
-                                <p class="result-explanation" id="result-explanation"></p>
-                                <div class="result-details" id="result-details"></div>
-                            </div>
-                            <button class="check-another-button" id="check-another-button">Check Another Item</button>
-                        </div>
-                    </div>
-                </div>
+                <!-- Single-ingredient result (filled by sections.js) -->
+                <div class="results-section" id="single-results" hidden></div>
 
                 <!-- Whole-label result (filled by sections.js) -->
                 <div class="results-section" id="label-results" hidden></div>
@@ -137,25 +119,31 @@
             <!-- ============ FOODS ============ -->
             <section class="app-section" id="foods" aria-labelledby="foods-title">
                 <div class="section-header">
-                    <h2 class="section-title" id="foods-title">🥫 Foods <span class="soon-tag">Coming soon</span></h2>
-                    <p class="section-subtitle">Look up a packaged food by its barcode.</p>
+                    <h2 class="section-title" id="foods-title">🥫 Foods</h2>
+                    <p class="section-subtitle">Type or scan the barcode on a packaged food. We find its ingredients and check every one.</p>
                 </div>
                 <div class="search-container compact">
                     <form id="barcode-form" class="search-form">
                         <div class="input-wrapper">
                             <input type="text" id="barcode-input" class="food-input" inputmode="numeric"
-                                placeholder="Barcode number, e.g. 012345678905" autocomplete="off" disabled>
-                            <button type="submit" class="search-button" disabled>
+                                placeholder="Barcode number, e.g. 016000275287" autocomplete="off" required>
+                            <button type="submit" class="search-button">
                                 <span class="button-text">Look Up</span>
+                                <span class="button-icon">→</span>
                             </button>
                         </div>
                     </form>
+                    <div class="camera-row">
+                        <button type="button" class="secondary-button" id="barcode-camera">📷 Scan with camera</button>
+                        <span class="camera-hint" id="barcode-camera-hint"></span>
+                    </div>
+                    <video id="barcode-video" class="barcode-video" playsinline muted hidden></video>
                     <p class="placeholder-text">
-                        We're building a list of US packaged foods and their ingredients. Once it's ready, you'll type or scan a
-                        barcode and we'll run the ingredients through the same checker as the Ingredients section.
-                        Until then, you can <a href="#ingredients" id="foods-to-label">paste the ingredient list from the package</a>.
+                        Meat is special: an ingredient list can't show whether an animal was slaughtered zabiha, so for meat
+                        products we'll ask which halal logo is on the package. No barcode? <a href="#ingredients" id="foods-to-label">Paste the ingredient list instead</a>.
                     </p>
                 </div>
+                <div class="results-section" id="barcode-results" hidden></div>
             </section>
 
             <!-- ============ RESTAURANTS ============ -->
@@ -210,7 +198,7 @@
                     </ul>
                     <p class="sources-note">The list is re-checked once a month. Certifications can change at any time, so always check the certifier's page before you rely on it.</p>
 
-                    <h3 class="panel-title">Where food data will come from</h3>
+                    <h3 class="panel-title">Where food data comes from</h3>
                     <ul class="sources-list">
                         <li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>: branded food products and their ingredients (public domain).</li>
                         <li><a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>: Contains data from Open Food Facts, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</li>
@@ -222,6 +210,8 @@
                         with God's name said over each animal, and no stunning. Fish is halal; shrimp is disputed; other shellfish is not allowed.
                         Where scholars differ, we say so instead of hiding it.
                     </p>
+                    <h3 class="panel-title">Sources behind the ingredient rulings</h3>
+                    <ul class="sources-list" id="ruling-sources"></ul>
                 </div>
             </section>
         </main>
@@ -232,11 +222,11 @@
         </footer>
     </div>
 
-    <script src="scripts/halal-logic.js"></script>
+    <script src="scripts/ingredient-db.js"></script>
     <script src="scripts/explain.js"></script>
     <script src="scripts/ingredient-check.js"></script>
-    <script src="scripts/app.js"></script>
     <script src="scripts/restaurants.js"></script>
+    <script src="scripts/foods.js"></script>
     <script src="scripts/sections.js"></script>
 </body>
 </html>

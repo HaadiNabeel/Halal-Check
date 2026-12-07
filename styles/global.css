@@ -921,3 +921,81 @@ input:disabled, button:disabled { opacity: 0.5; cursor: not-allowed; }
     .places-filters .food-input { grid-column: 1 / -1; }
     .section-title { font-size: var(--font-size-2xl); }
 }
+
+/* ==================== SOURCES ON ANSWERS ==================== */
+.ingredient-refs {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: 0.3rem;
+}
+
+.ingredient-refs a { color: var(--color-text-secondary); }
+
+/* ==================== FOODS ==================== */
+.camera-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.camera-hint { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: var(--spacing-sm); }
+
+.barcode-video {
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius-lg);
+    margin-top: var(--spacing-sm);
+    background: #000;
+}
+
+#barcode-results { margin-top: var(--spacing-md); }
+
+.product-head {
+    max-width: 700px;
+    margin: 0 auto var(--spacing-sm);
+}
+
+.product-name { font-size: var(--font-size-2xl); color: var(--color-text-primary); }
+.product-brand { color: var(--color-text-secondary); }
+.product-source { font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 0.25rem; }
+.product-source a { color: var(--color-text-secondary); }
+
+.meat-step {
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+}
+
+.logo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin: var(--spacing-sm) 0;
+}
+
+.logo-button {
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-light);
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.logo-button:hover { border-color: var(--color-primary); }
+.logo-button.chosen { border-color: var(--color-primary); background: var(--color-primary-dark); }
+
+.certifier-verdict {
+    border-left: 4px solid var(--color-border-light);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.9rem;
+    margin-top: var(--spacing-xs);
+}
+
+.certifier-verdict.halal { border-left-color: var(--color-halal); }
+.certifier-verdict.haram { border-left-color: var(--color-haram); }
+.certifier-verdict.mushbooh { border-left-color: var(--color-mushbooh); }

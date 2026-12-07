@@ -30,7 +30,7 @@ function loadPlaces() {
                 return r.json();
             })
             .then(rows => {
-                placesCache = rows.map(preparePlace);
+                placesCache = rows.map(row => preparePlace(row));
                 return placesCache;
             })
             .catch(err => {
@@ -43,7 +43,22 @@ function loadPlaces() {
 }
 
 /** Add helper fields used for searching and display. */
-function preparePlace(p) {
+function preparePlace(p, today = new Date()) {
+    // Check the certificate's end date against today. The list is only
+    // re-checked monthly, and many HMS certificates end on Dec 31, so a
+    // place can expire between checks.
+    const expires = p.cert_expires ? new Date(p.cert_expires) : null;
+    const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let expiredSinceCheck = false;
+    let endsSoon = false;
+    if (expires && !isNaN(expires)) {
+        if (expires < startOfToday && p.display_label !== 'Not currently certified') {
+            p = Object.assign({}, p, { display_label: 'Not currently certified' });
+            expiredSinceCheck = true;
+        } else if (expires - startOfToday < 31 * 24 * 3600 * 1000) {
+            endsSoon = true;
+        }
+    }
     const level = PLACE_LEVELS[p.display_label] || { rank: 5, css: 'level-weak', short: p.display_label || 'Unknown' };
     const t = (p.type || '').toLowerCase();
     let group = 'other';
@@ -64,6 +79,8 @@ function preparePlace(p) {
         _group: group,
         _meats: meats,
         _inactive: p.display_label === 'Not currently certified',
+        _expiredSinceCheck: expiredSinceCheck,
+        _endsSoon: endsSoon,
         _search: [p.name, p.street, p.city, p.state, p.zip, p.certifier, p.type].join(' ').toLowerCase()
     });
 }
@@ -93,7 +110,7 @@ function el(tag, className, text) {
 
 function certifierLinkText(p) {
     if (/HMS/.test(p.certifier)) return 'See it on the HMS website';
-    if (/HFSAA/.test(p.certifier) || /HFSAA/.test(p.source)) return 'Verify it on HFSAA';
+    if (/HFSAA/.test(p.source)) return 'Look it up on HFSAA\'s store locator';
     if (/NY Dept/.test(p.source)) return 'See the NY State registry';
     return 'See the source';
 }
@@ -117,14 +134,16 @@ function renderPlaceCard(p) {
     }
 
     // Plain-words reason for the badge.
-    const why = EXPLAIN.places[p.display_label];
+    const why = p._expiredSinceCheck
+        ? EXPLAIN.placesExpired(p.cert_expires, p.date_checked)
+        : EXPLAIN.places[p.display_label];
     if (why) card.appendChild(el('p', 'place-why', why));
 
     const facts = [];
     if (p.certifier) facts.push('Certifier: ' + p.certifier);
     if (p._meats.length) facts.push('Covers: ' + p._meats.join(', '));
     if (p.cert_status && p.cert_status !== 'certified') facts.push('Status: ' + p.cert_status);
-    if (p.cert_expires) facts.push((p._inactive ? 'Expired/ends: ' : 'Certificate ends: ') + p.cert_expires);
+    if (p.cert_expires) facts.push((p._inactive ? 'Certificate ended: ' : p._endsSoon ? '⏳ Certificate ends soon: ' : 'Certificate ends: ') + p.cert_expires);
     if (p.date_checked) facts.push('Last checked: ' + p.date_checked);
     if (facts.length) card.appendChild(el('p', 'place-facts', facts.join(' · ')));
 

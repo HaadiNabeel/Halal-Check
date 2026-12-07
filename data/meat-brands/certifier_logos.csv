@@ -1,0 +1,12 @@
+logo,verdict,display_label,why,last_checked
+HMS (Halal Monitoring Services),likely_zabiha,Likely zabiha (unconfirmed),"Certifies hand-slaughtered meat only. No published ban on stunning found, so 'likely'.",2026-12-07
+HFSAA (Halal Food Standards Alliance of America),zabiha_may_stun,"Hand-slaughtered, may use stunning (doubtful under Hanafi rules)","Requires Muslim hand slaughter with tasmiya on each animal, but allows reversible stunning where necessary.",2026-12-07
+"HMA (Halal Monitoring Authority, Canada)",zabiha_may_stun,"Hand-slaughtered, may use stunning (doubtful under Hanafi rules)","Rejects machine slaughter and captive-bolt stunning, but accepts light water-bath stunning for poultry.",2026-12-07
+Halal Food Council USA,not_zabiha,Not zabiha (machine slaughter or stunning),Allows stunning and publishes no hand-slaughter requirement.,2026-12-07
+ISA (Islamic Services of America),not_confirmed,"Halal claimed, zabiha not confirmed",No published hand-slaughter or no-stun rule found.,2026-12-07
+IFANCA (Crescent M logo),not_confirmed,"Halal claimed, zabiha not confirmed",No published hand-slaughter or no-stun rule found.,2026-12-07
+ISWA Halal Certification,not_confirmed,"Halal claimed, zabiha not confirmed",No published hand-slaughter or no-stun rule found.,2026-12-07
+American Halal Foundation (AHF),not_confirmed,"Halal claimed, zabiha not confirmed",No published hand-slaughter or no-stun rule found.,2026-12-07
+Halal Conformity Center (HCC),not_confirmed,"Halal claimed, zabiha not confirmed",No published hand-slaughter or no-stun rule found.,2026-12-07
+Other / unknown logo,not_confirmed,"Halal claimed, zabiha not confirmed",Unknown certifier.,2026-12-07
+No halal logo,not_confirmed,"Halal claimed, zabiha not confirmed",Meat without certification can't be called halal.,2026-12-07

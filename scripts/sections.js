@@ -1,11 +1,12 @@
 // PAGE WIRING FOR THE NEW SECTIONS
 // - General search at the top: checks Ingredients, Foods and Restaurants at once.
 // - "Whole ingredient label" checker in the Ingredients section.
-// - Foods placeholder link.
-// The single-ingredient box is still handled by app.js.
+// - "One ingredient" box (same checker, plus "did you mean").
+// - Sources list built from data/ingredients.json.
+// Foods (barcodes) live in foods.js, Restaurants in restaurants.js.
 
-const STATUS_ICONS = { halal: '✓', haram: '✗', mushbooh: '?', mushboohMinor: '?', unknown: '⚠' };
-const STATUS_WORDS = { halal: 'Halal', haram: 'Haram', mushbooh: 'Mushbooh', mushboohMinor: 'Minor doubt', unknown: 'Not in our list' };
+const STATUS_ICONS = { halal: '✓', haram: '✗', mushbooh: '?', mushboohMinor: '?', conditional: '?', unknown: '⚠' };
+const STATUS_WORDS = { halal: 'Halal', haram: 'Haram', mushbooh: 'Mushbooh', mushboohMinor: 'Minor doubt', conditional: 'Only if zabiha', unknown: 'Not in our list' };
 
 const EXAMPLE_LABEL = 'Ingredients: Sugar, corn syrup, modified corn starch, gelatin, citric acid, '
     + 'contains 2% or less of: natural and artificial flavors, mono- and diglycerides, carmine (color), red 40. '
@@ -15,13 +16,13 @@ const EXAMPLE_LABEL = 'Ingredients: Sugar, corn syrup, modified corn starch, gel
  * Build the result card for a whole label.
  * result comes from checkIngredientLabel() in ingredient-check.js.
  */
-function renderLabelResult(result, { compact = false } = {}) {
+function renderLabelResult(result, { title = 'Your ingredient label' } = {}) {
     const card = el('div', 'result-card label-card');
 
     const header = el('div', 'result-header');
     header.appendChild(el('div', 'result-icon ' + result.verdict, STATUS_ICONS[result.verdict]));
     const info = el('div', 'result-info');
-    info.appendChild(el('h3', 'result-food-name', compact ? 'Your search' : 'Your ingredient label'));
+    info.appendChild(el('h3', 'result-food-name', title));
     info.appendChild(el('div', 'result-status-badge ' + result.verdict, result.badge));
     header.appendChild(info);
     card.appendChild(header);
@@ -63,6 +64,26 @@ function renderIngredientRow(item) {
     top.appendChild(el('span', 'ingredient-tag ' + item.status, STATUS_WORDS[item.status]));
     li.appendChild(top);
     li.appendChild(el('p', 'ingredient-why', item.explanation));
+    const refs = IngredientDB.sourcesFor(item.refs);
+    if (refs.length) {
+        const p = el('p', 'ingredient-refs', 'Based on: ');
+        refs.forEach((ref, n) => {
+            if (n) p.appendChild(document.createTextNode(' · '));
+            if (ref.url) {
+                const a = el('a', null, ref.title);
+                a.href = ref.url;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.title = ref.note;
+                p.appendChild(a);
+            } else {
+                const span = el('span', null, ref.title);
+                span.title = ref.note;
+                p.appendChild(span);
+            }
+        });
+        li.appendChild(p);
+    }
     return li;
 }
 
@@ -73,15 +94,15 @@ function initLabelChecker() {
     const output = document.getElementById('label-results');
     const exampleButton = document.getElementById('label-example-button');
 
-    function run() {
+    async function run() {
+        await IngredientDB.load().catch(() => null);
         const result = checkIngredientLabel(input.value);
         const wrap = el('div', 'results-container');
         wrap.appendChild(renderLabelResult(result));
         output.replaceChildren(wrap);
         output.hidden = false;
         // Hide the single-ingredient card so two results don't stack up.
-        const single = document.getElementById('results-section');
-        if (single) single.style.display = 'none';
+        document.getElementById('single-results').hidden = true;
         setTimeout(() => output.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
     }
 
@@ -93,6 +114,68 @@ function initLabelChecker() {
     if (foodsLink) foodsLink.addEventListener('click', () => setTimeout(() => input.focus(), 400));
 
     window.checkLabelText = (text) => { input.value = text; run(); };
+}
+
+/* ---------------- One ingredient ---------------- */
+/** Check one word; returns a DOM node (result card or "did you mean"). */
+function singleIngredientNode(q, onPick) {
+    const result = checkIngredientLabel(q);
+    if (result.verdict !== 'unknown') return renderLabelResult(result, { title: q });
+
+    const box = el('div', 'result-card');
+    const guess = IngredientDB.suggest(q);
+    if (guess) {
+        const p = el('p', 'group-text', `"${q}" isn't in our ingredient list. Did you mean `);
+        const btn = el('button', 'inline-link', guess);
+        btn.type = 'button';
+        btn.addEventListener('click', () => onPick(guess));
+        p.appendChild(btn);
+        p.appendChild(document.createTextNode('?'));
+        box.appendChild(p);
+    } else {
+        box.appendChild(el('p', 'group-text', `"${q}" isn't in our ingredient list yet. If it's on a package, paste the whole ingredient list in the box on the right and we'll check the rest. Common things to watch for: pork, alcohol, gelatin, carmine (E120), and meat without a zabiha certification.`));
+    }
+    return box;
+}
+
+function initSingleIngredient() {
+    const form = document.getElementById('halal-check-form');
+    const input = document.getElementById('food-input');
+    const output = document.getElementById('single-results');
+
+    async function run(q) {
+        await IngredientDB.load().catch(() => null);
+        const wrap = el('div', 'results-container');
+        wrap.appendChild(singleIngredientNode(q, pick => { input.value = pick; run(pick); }));
+        output.replaceChildren(wrap);
+        output.hidden = false;
+        document.getElementById('label-results').hidden = true;
+        setTimeout(() => output.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (input.value.trim()) run(input.value.trim());
+    });
+}
+
+/** Fill the "Sources behind the ingredient rulings" list. */
+function renderRulingSources() {
+    const list = document.getElementById('ruling-sources');
+    if (!list || !IngredientDB.data) return;
+    Object.values(IngredientDB.data.sources).forEach(src => {
+        const li = el('li');
+        if (src.url) {
+            const a = el('a', null, src.title);
+            a.href = src.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            li.appendChild(a);
+        } else {
+            li.appendChild(el('strong', null, src.title));
+        }
+        li.appendChild(document.createTextNode(': ' + src.note));
+        list.appendChild(li);
+    });
 }
 
 /* ---------------- General search ---------------- */
@@ -126,33 +209,26 @@ function initGeneralSearch() {
         // 1. Foods (barcodes)
         if (looksLikeBarcode) {
             const box = group('🥫 Foods', 'foods');
-            box.appendChild(el('p', 'group-text', 'That looks like a barcode. Barcode lookup is coming soon. For now, paste the ingredient list from the package and we\'ll check it.'));
+            const inner = el('div');
+            box.appendChild(inner);
             output.appendChild(box);
+            await showBarcode(q, inner);
             anything = true;
         }
 
         // 2. Ingredients
         if (!looksLikeBarcode) {
+            await IngredientDB.load().catch(() => null);
             const result = checkIngredientLabel(q);
             const box = group('🧂 Ingredients', 'ingredients');
-            const unknownSingle = !looksLikeLabel && result.verdict === 'unknown';
-            if (!unknownSingle) {
-                box.appendChild(renderLabelResult(result, { compact: true }));
+            if (looksLikeLabel) {
+                box.appendChild(renderLabelResult(result));
                 output.appendChild(box);
                 anything = true;
-            } else if (typeof findClosestMatch === 'function') {
-                const guess = findClosestMatch(q);
-                if (guess) {
-                    const p = el('p', 'group-text', `"${q}" isn't in our ingredient list. Did you mean `);
-                    const btn = el('button', 'inline-link', guess.match);
-                    btn.type = 'button';
-                    btn.addEventListener('click', () => { input.value = guess.match; form.requestSubmit(); });
-                    p.appendChild(btn);
-                    p.appendChild(document.createTextNode('?'));
-                    box.appendChild(p);
-                    output.appendChild(box);
-                    anything = true;
-                }
+            } else if (result.verdict !== 'unknown' || IngredientDB.suggest(q)) {
+                box.appendChild(singleIngredientNode(q, pick => { input.value = pick; form.requestSubmit(); }));
+                output.appendChild(box);
+                anything = true;
             }
         }
 
@@ -196,9 +272,14 @@ function initGeneralSearch() {
 
 function initSections() {
     initLabelChecker();
+    initSingleIngredient();
     initGeneralSearch();
-    if (typeof initRestaurants === 'function') initRestaurants();
-    // app.js focuses its own box on load; the general search is the main entry point.
+    initFoods();
+    initRestaurants();
+    IngredientDB.load().then(renderRulingSources).catch(() => {
+        const note = el('p', 'group-text', 'The ingredient list couldn\'t be loaded. If you opened this page as a file, run it through a small web server instead (see the README).');
+        document.getElementById('ingredients').prepend(note);
+    });
     const general = document.getElementById('general-input');
     if (general && !location.hash) {
         general.focus();
