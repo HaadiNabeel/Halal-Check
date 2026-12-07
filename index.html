@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Check if your food is Halal, Haram, or Mushbooh with detailed explanations. Fast and easy halal food verification.">
-    <title>Halal Check - Verify Food Status Instantly</title>
+    <meta name="description" content="Check if an ingredient, a whole ingredient label, or a restaurant is halal (zabiha, Hanafi rulings, US). Every answer explains why.">
+    <title>Halal Check - Ingredients, Foods and Restaurants</title>
     <link rel="stylesheet" href="styles/global.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,103 +19,224 @@
                     <span class="logo-icon">🌙</span>
                     <span class="logo-text">Halal Check</span>
                 </h1>
-                <p class="tagline">Verify your food instantly</p>
+                <p class="tagline">Ingredients, packaged foods and restaurants, explained in plain words</p>
+                <p class="standard-note">Standard: zabiha meat, Hanafi rulings, United States</p>
             </div>
+            <nav class="section-nav" aria-label="Sections">
+                <a href="#ingredients" class="section-nav-link">🧂 Ingredients</a>
+                <a href="#foods" class="section-nav-link">🥫 Foods</a>
+                <a href="#restaurants" class="section-nav-link">🍽️ Restaurants</a>
+                <a href="#sources" class="section-nav-link">📚 Sources</a>
+            </nav>
         </header>
 
-        <!-- Main Content -->
         <main class="main-content">
-            <!-- Search Section -->
-            <section class="search-section">
+            <!-- ============ GENERAL SEARCH ============ -->
+            <section class="search-section" id="general-search" aria-labelledby="general-search-title">
                 <div class="search-container">
-                    <h2 class="search-title">Is it Halal?</h2>
-                    <p class="search-subtitle">Enter a food item or ingredient to check its status</p>
-                    
-                    <form id="halal-check-form" class="search-form">
+                    <h2 class="search-title" id="general-search-title">What do you want to check?</h2>
+                    <p class="search-subtitle">Type an ingredient, paste a label, or search a restaurant name, city or ZIP code. We'll look in every section.</p>
+                    <form id="general-search-form" class="search-form">
                         <div class="input-wrapper">
-                            <input 
-                                type="text" 
-                                id="food-input" 
-                                class="food-input" 
-                                placeholder="e.g., Chicken, Gelatin, E120..."
-                                autocomplete="off"
-                                required
-                            >
-                            <button type="submit" class="search-button" id="search-button">
-                                <span class="button-text">Check Status</span>
+                            <input type="text" id="general-input" class="food-input"
+                                placeholder="e.g., gelatin, Chicago, 60645, Sabri Nihari..." autocomplete="off" required>
+                            <button type="submit" class="search-button">
+                                <span class="button-text">Search</span>
                                 <span class="button-icon">→</span>
                             </button>
                         </div>
                     </form>
+                    <div id="general-results" class="general-results" aria-live="polite" hidden></div>
                 </div>
             </section>
 
-            <!-- Results Section -->
-            <section class="results-section" id="results-section" style="display: none;">
-                <div class="results-container">
-                    <div class="result-card" id="result-card">
-                        <div class="result-header">
-                            <div class="result-icon" id="result-icon">
-                                <!-- Icon will be injected by JS -->
-                            </div>
-                            <div class="result-info">
-                                <h3 class="result-food-name" id="result-food-name"><!-- Food name --></h3>
-                                <div class="result-status-badge" id="result-status-badge">
-                                    <!-- Status badge -->
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="result-body">
-                            <h4 class="result-explanation-title">Why?</h4>
-                            <p class="result-explanation" id="result-explanation">
-                                <!-- Explanation text -->
-                            </p>
-                            
-                            <div class="result-details" id="result-details">
-                                <!-- Additional details if any -->
-                            </div>
-                        </div>
+            <!-- ============ INGREDIENTS ============ -->
+            <section class="app-section" id="ingredients" aria-labelledby="ingredients-title">
+                <div class="section-header">
+                    <h2 class="section-title" id="ingredients-title">🧂 Ingredients</h2>
+                    <p class="section-subtitle">Check one ingredient, or paste a whole ingredient list and get one answer.</p>
+                </div>
 
-                        <button class="check-another-button" id="check-another-button">
-                            Check Another Item
-                        </button>
+                <div class="section-grid">
+                    <!-- Single ingredient (handled by app.js) -->
+                    <div class="search-container compact">
+                        <h3 class="panel-title">One ingredient</h3>
+                        <form id="halal-check-form" class="search-form">
+                            <div class="input-wrapper">
+                                <input type="text" id="food-input" class="food-input"
+                                    placeholder="e.g., Chicken, Gelatin, E120..." autocomplete="off" required>
+                                <button type="submit" class="search-button" id="search-button">
+                                    <span class="button-text">Check Status</span>
+                                    <span class="button-icon">→</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Whole label (handled by sections.js) -->
+                    <div class="search-container compact">
+                        <h3 class="panel-title">Whole ingredient label</h3>
+                        <form id="label-check-form" class="search-form">
+                            <textarea id="label-input" class="label-input" rows="5"
+                                placeholder="Paste the ingredient list from the package, e.g.&#10;Ingredients: Sugar, corn syrup, gelatin, citric acid, natural flavor, red 40."
+                                required></textarea>
+                            <div class="label-actions">
+                                <button type="submit" class="search-button">
+                                    <span class="button-text">Check Label</span>
+                                    <span class="button-icon">→</span>
+                                </button>
+                                <button type="button" class="secondary-button" id="label-example-button">Try an example</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
-            </section>
 
-            <!-- Info Cards -->
-            <section class="info-section">
+                <!-- Single-ingredient result (filled by app.js) -->
+                <div class="results-section" id="results-section" style="display: none;">
+                    <div class="results-container">
+                        <div class="result-card" id="result-card">
+                            <div class="result-header">
+                                <div class="result-icon" id="result-icon"></div>
+                                <div class="result-info">
+                                    <h3 class="result-food-name" id="result-food-name"></h3>
+                                    <div class="result-status-badge" id="result-status-badge"></div>
+                                </div>
+                            </div>
+                            <div class="result-body">
+                                <h4 class="result-explanation-title">Why?</h4>
+                                <p class="result-explanation" id="result-explanation"></p>
+                                <div class="result-details" id="result-details"></div>
+                            </div>
+                            <button class="check-another-button" id="check-another-button">Check Another Item</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Whole-label result (filled by sections.js) -->
+                <div class="results-section" id="label-results" hidden></div>
+
                 <div class="info-cards">
                     <div class="info-card halal-card">
                         <div class="info-card-icon">✓</div>
                         <h3 class="info-card-title">Halal</h3>
-                        <p class="info-card-description">Permissible and lawful according to Islamic law</p>
+                        <p class="info-card-description">Allowed. Nothing in it is forbidden.</p>
                     </div>
-                    
                     <div class="info-card haram-card">
                         <div class="info-card-icon">✗</div>
                         <h3 class="info-card-title">Haram</h3>
-                        <p class="info-card-description">Forbidden and not permissible in Islam</p>
+                        <p class="info-card-description">Forbidden, like pork, alcohol or blood.</p>
                     </div>
-                    
                     <div class="info-card mushbooh-card">
                         <div class="info-card-icon">?</div>
                         <h3 class="info-card-title">Mushbooh</h3>
-                        <p class="info-card-description">Doubtful or questionable - requires verification</p>
+                        <p class="info-card-description">Doubtful. It depends on where it came from, so check further.</p>
                     </div>
+                </div>
+            </section>
+
+            <!-- ============ FOODS ============ -->
+            <section class="app-section" id="foods" aria-labelledby="foods-title">
+                <div class="section-header">
+                    <h2 class="section-title" id="foods-title">🥫 Foods <span class="soon-tag">Coming soon</span></h2>
+                    <p class="section-subtitle">Look up a packaged food by its barcode.</p>
+                </div>
+                <div class="search-container compact">
+                    <form id="barcode-form" class="search-form">
+                        <div class="input-wrapper">
+                            <input type="text" id="barcode-input" class="food-input" inputmode="numeric"
+                                placeholder="Barcode number, e.g. 012345678905" autocomplete="off" disabled>
+                            <button type="submit" class="search-button" disabled>
+                                <span class="button-text">Look Up</span>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="placeholder-text">
+                        We're building a list of US packaged foods and their ingredients. Once it's ready, you'll type or scan a
+                        barcode and we'll run the ingredients through the same checker as the Ingredients section.
+                        Until then, you can <a href="#ingredients" id="foods-to-label">paste the ingredient list from the package</a>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============ RESTAURANTS ============ -->
+            <section class="app-section" id="restaurants" aria-labelledby="restaurants-title">
+                <div class="section-header">
+                    <h2 class="section-title" id="restaurants-title">🍽️ Restaurants and stores</h2>
+                    <p class="section-subtitle">US places on a halal certifier's list. Each one links to the certifier's own page so you can double-check.</p>
+                </div>
+                <div class="search-container compact">
+                    <form id="places-form" class="places-filters">
+                        <input type="text" id="places-query" class="food-input" placeholder="Name, city or ZIP code" autocomplete="off">
+                        <select id="places-state" class="filter-select" aria-label="State">
+                            <option value="">All states</option>
+                        </select>
+                        <select id="places-type" class="filter-select" aria-label="Type of place">
+                            <option value="">All types</option>
+                            <option value="restaurant">Restaurants</option>
+                            <option value="grocery">Grocery stores</option>
+                            <option value="butcher">Butchers</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="places-level" class="filter-select" aria-label="Certification level">
+                            <option value="">Any certification</option>
+                            <option value="Likely zabiha (unconfirmed)">Likely zabiha (HMS)</option>
+                            <option value="Hand-slaughtered, may use reversible stunning (doubtful under Hanafi rules)">May use reversible stunning (HFSAA)</option>
+                            <option value="Claims zabiha certification (not verified)">Claims zabiha (not verified)</option>
+                            <option value="Halal claimed, zabiha not confirmed">Halal claimed only</option>
+                            <option value="Not currently certified">Not currently certified</option>
+                        </select>
+                        <label class="filter-check">
+                            <input type="checkbox" id="places-hide-inactive" checked>
+                            Hide places that lost certification
+                        </label>
+                    </form>
+                    <p class="places-count" id="places-count" aria-live="polite">Loading places…</p>
+                    <div class="places-list" id="places-list"></div>
+                    <button type="button" class="secondary-button" id="places-more" hidden>Show more</button>
+                </div>
+            </section>
+
+            <!-- ============ SOURCES ============ -->
+            <section class="app-section sources-section" id="sources" aria-labelledby="sources-title">
+                <div class="section-header">
+                    <h2 class="section-title" id="sources-title">📚 Sources and credits</h2>
+                </div>
+                <div class="search-container compact">
+                    <h3 class="panel-title">Where the restaurant list comes from</h3>
+                    <ul class="sources-list">
+                        <li><a href="https://hmsusa.org/" target="_blank" rel="noopener">Halal Monitoring Services (HMS)</a>: certified places list. HMS certifies hand-slaughtered meat only.</li>
+                        <li><a href="https://www.hfsaa.org/" target="_blank" rel="noopener">Halal Food Standards Alliance of America (HFSAA)</a>: certified places list. Each HFSAA place links to its HFSAA verification page.</li>
+                        <li><a href="https://apps.agriculture.ny.gov/FS/halal-establishment-registrations.html" target="_blank" rel="noopener">New York State Department of Agriculture &amp; Markets</a>: halal establishment registrations. These are self-reported by each business and not checked by the state.</li>
+                    </ul>
+                    <p class="sources-note">The list is re-checked once a month. Certifications can change at any time, so always check the certifier's page before you rely on it.</p>
+
+                    <h3 class="panel-title">Where food data will come from</h3>
+                    <ul class="sources-list">
+                        <li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>: branded food products and their ingredients (public domain).</li>
+                        <li><a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>: Contains data from Open Food Facts, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</li>
+                    </ul>
+
+                    <h3 class="panel-title">How we decide</h3>
+                    <p class="sources-note">
+                        Rulings follow the Hanafi school. Meat counts as halal only if it is zabiha: slaughtered by hand by a sane adult Muslim,
+                        with God's name said over each animal, and no stunning. Fish is halal; shrimp is disputed; other shellfish is not allowed.
+                        Where scholars differ, we say so instead of hiding it.
+                    </p>
                 </div>
             </section>
         </main>
 
-        <!-- Footer -->
         <footer class="footer">
             <p class="footer-text">Built with care for the Muslim community 💚</p>
-            <p class="footer-disclaimer">This tool provides general guidance. Always verify with certified halal authorities when in doubt.</p>
+            <p class="footer-disclaimer">This tool gives general guidance, not a fatwa. When in doubt, check with a certified halal authority or your local scholar.</p>
         </footer>
     </div>
 
     <script src="scripts/halal-logic.js"></script>
+    <script src="scripts/explain.js"></script>
+    <script src="scripts/ingredient-check.js"></script>
     <script src="scripts/app.js"></script>
+    <script src="scripts/restaurants.js"></script>
+    <script src="scripts/sections.js"></script>
 </body>
 </html>
