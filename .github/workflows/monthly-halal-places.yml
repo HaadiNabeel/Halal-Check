@@ -1,0 +1,32 @@
+name: Monthly halal places check
+on:
+  schedule:
+    - cron: "17 14 1 * *"   # 1st of every month, 9:17 AM New York time (14:17 UTC)
+  workflow_dispatch: {}      # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r data/halal-places/scraper/requirements.txt && python -m playwright install --with-deps chromium
+      - name: Scrape (HMS, HFSAA, NY) and compare with last month
+        env:
+          HFSAA_API_KEY: ${{ secrets.HFSAA_API_KEY }}   # optional; leave unset until you have a key
+        run: python data/halal-places/scraper/scrape_halal_places.py --out data/halal-places
+      - name: Save the new list
+        run: |
+          git config user.name "halal-places-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/halal-places
+          git commit -m "Monthly halal places update $(date +%F)" || echo "no changes"
+          git push
+      - name: Open an issue with the change report
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          f=$(ls -t data/halal-places/change_report_*.md | head -1)
+          gh issue create --title "Halal places changes $(date +%F)" --body-file "$f"
