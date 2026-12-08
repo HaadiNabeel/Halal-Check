@@ -22,16 +22,19 @@
                 <p class="tagline">Ingredients, packaged foods and restaurants, explained in plain words</p>
                 <p class="standard-note">Standard: zabiha meat, Hanafi rulings, United States</p>
             </div>
-            <nav class="section-nav" aria-label="Sections">
-                <a href="#ingredients" class="section-nav-link">🧂 Ingredients</a>
-                <a href="#foods" class="section-nav-link">🥫 Foods</a>
-                <a href="#restaurants" class="section-nav-link">🍽️ Restaurants</a>
-                <a href="#sources" class="section-nav-link">📚 Sources</a>
-            </nav>
         </header>
+        <nav class="section-nav" aria-label="Menu">
+                <a href="#home" class="section-nav-link" data-view="home">🏠 Home</a>
+                <a href="#ingredients" class="section-nav-link" data-view="ingredients">🧂 Ingredients</a>
+                <a href="#foods" class="section-nav-link" data-view="foods">🥫 Foods</a>
+                <a href="#restaurants" class="section-nav-link" data-view="restaurants">🍽️ Restaurants</a>
+                <a href="#sources" class="section-nav-link" data-view="sources">📚 Sources</a>
+            </nav>
 
         <main class="main-content">
             <!-- ============ GENERAL SEARCH ============ -->
+            <!-- ============ HOME: search + menu ============ -->
+            <div class="view" id="home">
             <section class="search-section" id="general-search" aria-labelledby="general-search-title">
                 <div class="search-container">
                     <h2 class="search-title" id="general-search-title">What do you want to check?</h2>
@@ -50,8 +53,32 @@
                 </div>
             </section>
 
+            <nav class="menu-grid" aria-label="Sections">
+                <a href="#ingredients" class="menu-card">
+                    <span class="menu-icon">🧂</span>
+                    <span class="menu-title">Ingredients</span>
+                    <span class="menu-text">Check one ingredient or paste a whole label from a package.</span>
+                </a>
+                <a href="#foods" class="menu-card">
+                    <span class="menu-icon">🥫</span>
+                    <span class="menu-title">Foods</span>
+                    <span class="menu-text">Type or scan a barcode and we check every ingredient.</span>
+                </a>
+                <a href="#restaurants" class="menu-card">
+                    <span class="menu-icon">🍽️</span>
+                    <span class="menu-title">Restaurants</span>
+                    <span class="menu-text">Find halal-certified restaurants and stores near you.</span>
+                </a>
+                <a href="#sources" class="menu-card">
+                    <span class="menu-icon">📚</span>
+                    <span class="menu-title">Sources</span>
+                    <span class="menu-text">Where our answers and lists come from.</span>
+                </a>
+            </nav>
+            </div>
+
             <!-- ============ INGREDIENTS ============ -->
-            <section class="app-section" id="ingredients" aria-labelledby="ingredients-title">
+            <section class="app-section view" id="ingredients" aria-labelledby="ingredients-title">
                 <div class="section-header">
                     <h2 class="section-title" id="ingredients-title">🧂 Ingredients</h2>
                     <p class="section-subtitle">Check one ingredient, or paste a whole ingredient list and get one answer.</p>
@@ -117,7 +144,7 @@
             </section>
 
             <!-- ============ FOODS ============ -->
-            <section class="app-section" id="foods" aria-labelledby="foods-title">
+            <section class="app-section view" id="foods" aria-labelledby="foods-title">
                 <div class="section-header">
                     <h2 class="section-title" id="foods-title">🥫 Foods</h2>
                     <p class="section-subtitle">Type or scan the barcode on a packaged food. We find its ingredients and check every one.</p>
@@ -147,7 +174,7 @@
             </section>
 
             <!-- ============ RESTAURANTS ============ -->
-            <section class="app-section" id="restaurants" aria-labelledby="restaurants-title">
+            <section class="app-section view" id="restaurants" aria-labelledby="restaurants-title">
                 <div class="section-header">
                     <h2 class="section-title" id="restaurants-title">🍽️ Restaurants and stores</h2>
                     <p class="section-subtitle">US places on a halal certifier's list. Each one links to the certifier's own page so you can double-check.</p>
@@ -185,7 +212,7 @@
             </section>
 
             <!-- ============ SOURCES ============ -->
-            <section class="app-section sources-section" id="sources" aria-labelledby="sources-title">
+            <section class="app-section view sources-section" id="sources" aria-labelledby="sources-title">
                 <div class="section-header">
                     <h2 class="section-title" id="sources-title">📚 Sources and credits</h2>
                 </div>

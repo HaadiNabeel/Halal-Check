@@ -188,7 +188,7 @@ function initGeneralSearch() {
         const box = el('div', 'result-group');
         const head = el('div', 'result-group-head');
         head.appendChild(el('h3', 'result-group-title', title));
-        const jump = el('a', 'result-group-link', 'Go to section ↓');
+        const jump = el('a', 'result-group-link', 'Open this tab →');
         jump.href = '#' + sectionId;
         head.appendChild(jump);
         box.appendChild(head);
@@ -248,7 +248,7 @@ function initGeneralSearch() {
                         all.type = 'button';
                         all.addEventListener('click', () => {
                             window.setRestaurantQuery(q);
-                            document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' });
+                            location.hash = 'restaurants';
                         });
                         box.appendChild(all);
                     }
@@ -270,7 +270,29 @@ function initGeneralSearch() {
     form.addEventListener('submit', run);
 }
 
+/* ---------------- Tabs ---------------- */
+// Each section is its own tab. The address ends in #ingredients, #foods,
+// #restaurants or #sources, so the back button and bookmarks work.
+const VIEWS = ['home', 'ingredients', 'foods', 'restaurants', 'sources'];
+
+function showView() {
+    const wanted = location.hash.slice(1);
+    const view = VIEWS.includes(wanted) ? wanted : 'home';
+    document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== view; });
+    document.querySelectorAll('.section-nav-link').forEach(a => {
+        const on = a.dataset.view === view;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    const focusId = { home: 'general-input', ingredients: 'food-input', foods: 'barcode-input', restaurants: 'places-query' }[view];
+    const box = focusId && document.getElementById(focusId);
+    if (box && window.matchMedia('(min-width: 700px)').matches) box.focus({ preventScroll: true });
+}
+
 function initSections() {
+    showView();
+    window.addEventListener('hashchange', showView);
     initLabelChecker();
     initSingleIngredient();
     initGeneralSearch();
@@ -280,11 +302,6 @@ function initSections() {
         const note = el('p', 'group-text', 'The ingredient list couldn\'t be loaded. If you opened this page as a file, run it through a small web server instead (see the README).');
         document.getElementById('ingredients').prepend(note);
     });
-    const general = document.getElementById('general-input');
-    if (general && !location.hash) {
-        general.focus();
-        window.scrollTo(0, 0);
-    }
 }
 
 if (document.readyState === 'loading') {
