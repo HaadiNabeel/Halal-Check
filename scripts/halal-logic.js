@@ -121,33 +121,30 @@ const halalDatabase = {
         'sunflower seeds': { reason: 'All seeds are naturally halal.' },
         'walnuts': { reason: 'All nuts are naturally halal and nutritious.' },
 
-        // SEAFOOD (40+ items)
-        'anchovy': { reason: 'All fish with scales are halal and do not require ritual slaughter.' },
-        'bass': { reason: 'All fish with scales are halal.' },
-        'catfish': { reason: 'Fish are halal according to most scholars.' },
-        'cod': { reason: 'All fish with scales are halal.' },
-        'crab': { reason: 'Crustaceans are halal according to Shafi\'i, Maliki, and Hanbali schools.' },
-        'flounder': { reason: 'All fish with scales are halal.' },
-        'grouper': { reason: 'All fish with scales are halal.' },
-        'haddock': { reason: 'All fish with scales are halal.' },
-        'halibut': { reason: 'All fish with scales are halal.' },
-        'herring': { reason: 'All fish with scales are halal.' },
-        'lobster': { reason: 'Crustaceans are halal according to Shafi\'i, Maliki, and Hanbali schools.' },
-        'mackerel': { reason: 'All fish with scales are halal.' },
-        'mahi-mahi': { reason: 'All fish with scales are halal.' },
-        'perch': { reason: 'All fish with scales are halal.' },
-        'pike': { reason: 'All fish with scales are halal.' },
-        'salmon': { reason: 'Salmon and all fish with scales are halal.' },
-        'sardine': { reason: 'All fish with scales are halal.' },
-        'sea bass': { reason: 'All fish with scales are halal.' },
-        'shrimp': { reason: 'Shrimp is considered halal by most scholars.' },
-        'snapper': { reason: 'All fish with scales are halal.' },
-        'sole': { reason: 'All fish with scales are halal.' },
-        'squid': { reason: 'Squid is halal according to Shafi\'i, Maliki, and Hanbali schools.' },
-        'swordfish': { reason: 'All fish with scales are halal.' },
-        'tilapia': { reason: 'All fish with scales are halal.' },
-        'trout': { reason: 'All fish with scales are halal.' },
-        'tuna': { reason: 'Tuna and all fish with scales are halal.' },
+        // SEAFOOD - Hanafi ruling: only true fish is halal (no slaughter needed).
+        // Shellfish and other sea creatures that are not fish are listed under haram/mushbooh.
+        'anchovy': { reason: 'All true fish are halal and do not require ritual slaughter (Hanafi).' },
+        'bass': { reason: 'All true fish are halal (Hanafi).' },
+        'catfish': { reason: 'Catfish is a true fish. In the Hanafi school all true fish are halal, with or without scales.' },
+        'cod': { reason: 'All true fish are halal (Hanafi).' },
+        'flounder': { reason: 'All true fish are halal (Hanafi).' },
+        'grouper': { reason: 'All true fish are halal (Hanafi).' },
+        'haddock': { reason: 'All true fish are halal (Hanafi).' },
+        'halibut': { reason: 'All true fish are halal (Hanafi).' },
+        'herring': { reason: 'All true fish are halal (Hanafi).' },
+        'mackerel': { reason: 'All true fish are halal (Hanafi).' },
+        'mahi-mahi': { reason: 'All true fish are halal (Hanafi).' },
+        'perch': { reason: 'All true fish are halal (Hanafi).' },
+        'pike': { reason: 'All true fish are halal (Hanafi).' },
+        'salmon': { reason: 'Salmon is a fish, and all true fish are halal (Hanafi).' },
+        'sardine': { reason: 'All true fish are halal (Hanafi).' },
+        'sea bass': { reason: 'All true fish are halal (Hanafi).' },
+        'snapper': { reason: 'All true fish are halal (Hanafi).' },
+        'sole': { reason: 'All true fish are halal (Hanafi).' },
+        'swordfish': { reason: 'All true fish are halal (Hanafi).' },
+        'tilapia': { reason: 'All true fish are halal (Hanafi).' },
+        'trout': { reason: 'All true fish are halal (Hanafi).' },
+        'tuna': { reason: 'Tuna is a fish, and all true fish are halal (Hanafi).' },
 
         // MEAT & POULTRY (when properly slaughtered - 20+ items)
         'beef': { reason: 'Beef is halal when the animal is slaughtered according to Islamic law (Zabiha).' },
@@ -261,15 +258,12 @@ const halalDatabase = {
         'ketchup': { reason: 'Ketchup is halal if made from halal ingredients.' },
         'mayonnaise': { reason: 'Mayonnaise is halal if made with halal eggs and oil.' },
         'mustard': { reason: 'Mustard is halal if made from halal ingredients.' },
-        'soy sauce': { reason: 'Soy sauce is halal if naturally fermented without alcohol additives.' },
         'tahini': { reason: 'Sesame paste is naturally halal.' },
         'tomato paste': { reason: 'Tomato products are naturally halal.' },
         'tomato sauce': { reason: 'Tomato products are naturally halal.' },
         'vinegar': { reason: 'Vinegar is halal as alcohol has transformed to acetic acid.' },
 
         // HALAL E-CODES & ADDITIVES (50+ items)
-        'e100': { reason: 'Curcumin (turmeric extract) - Halal when from pure plant source.' },
-        'e101': { reason: 'Riboflavin (Vitamin B2) - Halal when from plant or synthetic sources.' },
         'e140': { reason: 'Chlorophyll - Halal, derived from plants.' },
         'e150': { reason: 'Caramel coloring - Halal when made from plant sugars.' },
         'e160a': { reason: 'Carotene - Halal when from plant sources.' },
@@ -383,6 +377,26 @@ const halalDatabase = {
         'lizard': { reason: 'Most reptiles are forbidden in Islam.' },
         'crocodile': { reason: 'Reptiles are forbidden in Islam.' },
         'alligator': { reason: 'Reptiles are forbidden in Islam.' },
+        // SEA ANIMALS THAT ARE NOT FISH (Hanafi ruling)
+        'crab': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Crab is not a fish, so it is haram.', details: 'The Shafi\'i, Maliki and Hanbali schools allow crab, but this app follows the Hanafi ruling.' },
+        'lobster': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Lobster is not a fish, so it is haram.', details: 'The Shafi\'i, Maliki and Hanbali schools allow lobster, but this app follows the Hanafi ruling.' },
+        'squid': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Squid is not a fish, so it is haram.', details: 'The Shafi\'i, Maliki and Hanbali schools allow squid, but this app follows the Hanafi ruling.' },
+        'calamari': { reason: 'Calamari is squid. In the Hanafi school, the only sea animal that is halal is true fish. Squid is not a fish, so it is haram.' },
+        'octopus': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Octopus is not a fish, so it is haram.' },
+        'clam': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Clams are shellfish, not fish, so they are haram.' },
+        'oyster': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Oysters are shellfish, not fish, so they are haram.' },
+        'mussel': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Mussels are shellfish, not fish, so they are haram.' },
+        'scallop': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Scallops are shellfish, not fish, so they are haram.' },
+        'crawfish': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Crawfish are not fish, so they are haram.' },
+        'crayfish': { reason: 'In the Hanafi school, the only sea animal that is halal is true fish. Crayfish are not fish, so they are haram.' },
+        'oyster sauce': { reason: 'Oyster sauce is made from oysters. In the Hanafi school, the only sea animal that is halal is true fish. Oysters are shellfish, so oyster sauce is haram.' },
+
+        // ANIMALS NOT ALLOWED
+        'pig': { reason: 'Pigs are explicitly forbidden in the Quran (2:173, 5:3, 6:145, 16:115).' },
+        'swine': { reason: 'Swine (pig) is explicitly forbidden in the Quran (2:173, 5:3, 6:145, 16:115).' },
+        'hog': { reason: 'A hog is a pig, which is explicitly forbidden in the Quran.' },
+        'boar': { reason: 'A boar is a wild pig, which is explicitly forbidden in the Quran.' },
+        'donkey': { reason: 'The Prophet (peace be upon him) forbade the meat of domestic donkeys (Sahih al-Bukhari).' },
         'turtle': { reason: 'Reptiles are forbidden in Islam according to most scholars.' },
         'frog': { reason: 'Frogs are forbidden in Islam.' },
         'toad': { reason: 'Amphibians are forbidden in Islam.' },
@@ -408,23 +422,15 @@ const halalDatabase = {
         'e441': { reason: 'Gelatin - Haram if from pork or non-zabiha animals.' },
         'e422': { reason: 'Glycerol - Haram if obtained from pork or non-halal meat sources.' },
         'e470': { reason: 'Sodium, potassium and calcium salts of fatty acids - Haram if from pork.' },
-        'e471': { reason: 'Mono- and diglycerides - Haram if from pork or non-halal animal fats.' },
-        'e472': { reason: 'Esters of mono- and diglycerides - Haram if from pork or non-halal sources.' },
-        'e473': { reason: 'Sucrose esters - Haram if from pork or non-halal animal fats.' },
         'e474': { reason: 'Sucroglycerides - Haram if from pork or non-halal animal fats.' },
-        'e475': { reason: 'Polyglycerol esters - Haram if from pork or non-halal animal fats.' },
-        'e476': { reason: 'Polyglycerol polyricinoleate - Haram if from pork-derived glycerol.' },
         'e477': { reason: 'Propane-1,2-diol esters - Haram if from pork or non-halal sources.' },
         'e478': { reason: 'Lactylated fatty acid esters - Haram if from pork or non-halal sources.' },
-        'e481': { reason: 'Sodium stearoyl lactylate - Haram if from pork or non-halal sources.' },
-        'e482': { reason: 'Calcium stearoyl lactylate - Haram if from pork or non-halal sources.' },
         'e483': { reason: 'Stearyl tartrate - Haram if from pork or non-halal sources.' },
         'e542': { reason: 'Edible bone phosphate - Haram if from pork or non-halal meat sources.' },
         'e631': { reason: 'Disodium inosinate - Haram if from pork or non-halal meat.' },
         'e904': { reason: 'Shellac - Derived from lac insect, considered haram by most scholars.' },
 
         // OTHER HARAM SUBSTANCES (10+ items)
-        'vanilla extract': { reason: 'Most vanilla extracts contain alcohol and are haram. Use alcohol-free vanilla.' },
         'rum extract': { reason: 'Contains alcohol and is forbidden.' },
         'brandy extract': { reason: 'Contains alcohol and is forbidden.' },
         'wine sauce': { reason: 'Contains wine/alcohol and is forbidden.' },
@@ -433,6 +439,19 @@ const halalDatabase = {
 
     // ==================== MUSHBOOH (DOUBTFUL) FOODS ====================
     mushbooh: {
+        // SEAFOOD THAT HANAFI SCHOLARS DISAGREE ON
+        'shrimp': {
+            reason: 'Hanafi scholars disagree about shrimp. Some say it is a kind of fish (halal); others say it is not a fish (not allowed).',
+            details: 'Many Hanafi scholars allow it, while others say to avoid it. If you want to be safe, avoid it or ask your local scholar.'
+        },
+        'prawn': {
+            reason: 'Prawns are like shrimp. Hanafi scholars disagree about whether they count as fish.',
+            details: 'Many Hanafi scholars allow it, while others say to avoid it. If you want to be safe, avoid it or ask your local scholar.'
+        },
+        'horse': {
+            reason: 'Hanafi scholars differ on horse meat. Imam Abu Hanifa considered it disliked (makruh), while his students Abu Yusuf and Muhammad allowed it.',
+            details: 'Even where allowed, the horse must be slaughtered the zabiha way.'
+        },
         // GELATIN-BASED PRODUCTS (15+ items)
         'gelatin': {
             reason: 'Gelatin can be derived from pork (haram), beef (halal if zabiha), or fish/plant sources (halal). Always verify the source.',
@@ -778,10 +797,6 @@ const halalDatabase = {
             reason: 'May contain mirin (rice wine) or other alcohol.',
             details: 'Check for alcohol content. Use halal-certified versions.'
         },
-        'oyster sauce': {
-            reason: 'Contains oyster extract (halal) but may have other questionable additives.',
-            details: 'Verify all ingredients beyond oyster extract.'
-        },
         'fish sauce': {
             reason: 'Fish sauce is generally halal, but verify no alcohol or non-halal additives.',
             details: 'Traditional fish sauce is halal. Check for additives.'
@@ -906,15 +921,40 @@ function levenshteinDistance(str1, str2) {
 }
 
 /**
- * Find closest matching food item in database
+ * Look up a food in one category of the database.
+ * Uses hasOwnProperty so that built-in object names like "constructor"
+ * or "toString" are never treated as foods.
+ * @param {string} category - 'halal', 'haram', or 'mushbooh'
+ * @param {string} key - Lowercase food name
+ * @returns {Object|null} - The entry, or null if not found
+ */
+function lookupFood(category, key) {
+    const list = halalDatabase[category];
+    return Object.prototype.hasOwnProperty.call(list, key) ? list[key] : null;
+}
+
+/**
+ * Find closest matching food item in database (for "Did you mean?")
+ *
+ * This is kept strict on purpose. A loose match can turn a haram word into a
+ * halal one (for example "pig" is one letter away from "fig"), so:
+ *  - words shorter than 6 letters get no suggestion at all
+ *  - words of 6 to 8 letters may be 1 letter off
+ *  - longer words may be 2 letters off
+ *  - if two foods are equally close, we don't guess
  * @param {string} input - User input
  * @returns {Object|null} - Best match or null
  */
 function findClosestMatch(input) {
     const normalizedInput = input.toLowerCase().trim();
-    let bestMatch = null;
-    let bestDistance = Infinity;
-    const maxDistance = 3; // Maximum edit distance to consider
+    const minLength = 6;
+
+    if (normalizedInput.length < minLength) {
+        return null;
+    }
+
+    const maxDistance = normalizedInput.length <= 8 ? 1 : 2;
+    const candidates = new Set([normalizedInput, normalizePlural(normalizedInput)]);
 
     // Get all items from database
     const allItems = [
@@ -923,18 +963,34 @@ function findClosestMatch(input) {
         ...Object.keys(halalDatabase.mushbooh)
     ];
 
-    // Find closest match
-    for (const item of allItems) {
-        const distance = levenshteinDistance(normalizedInput, item);
+    let bestMatch = null;
+    let bestDistance = Infinity;
+    let tie = false;
 
-        // Only consider if distance is reasonable
-        if (distance < bestDistance && distance <= maxDistance && distance > 0) {
+    for (const item of allItems) {
+        let distance = Infinity;
+        for (const candidate of candidates) {
+            distance = Math.min(distance, levenshteinDistance(candidate, item));
+        }
+
+        if (distance === 0 || distance > maxDistance) {
+            continue;
+        }
+
+        if (distance < bestDistance) {
             bestDistance = distance;
             bestMatch = item;
+            tie = false;
+        } else if (distance === bestDistance && item !== bestMatch) {
+            tie = true;
         }
     }
 
-    return bestMatch ? { match: bestMatch, distance: bestDistance } : null;
+    if (!bestMatch || tie) {
+        return null;
+    }
+
+    return { match: bestMatch, distance: bestDistance };
 }
 
 /**
@@ -945,70 +1001,24 @@ function findClosestMatch(input) {
 function checkHalalStatus(foodItem) {
     const normalizedFood = foodItem.toLowerCase().trim();
 
-    // Try direct lookup first
-    // Check Halal
-    if (halalDatabase.halal[normalizedFood]) {
-        return {
-            status: 'halal',
-            food: foodItem,
-            reason: halalDatabase.halal[normalizedFood].reason,
-            details: halalDatabase.halal[normalizedFood].details || null
-        };
-    }
-
-    // Check Haram
-    if (halalDatabase.haram[normalizedFood]) {
-        return {
-            status: 'haram',
-            food: foodItem,
-            reason: halalDatabase.haram[normalizedFood].reason,
-            details: halalDatabase.haram[normalizedFood].details || null
-        };
-    }
-
-    // Check Mushbooh
-    if (halalDatabase.mushbooh[normalizedFood]) {
-        return {
-            status: 'mushbooh',
-            food: foodItem,
-            reason: halalDatabase.mushbooh[normalizedFood].reason,
-            details: halalDatabase.mushbooh[normalizedFood].details || null
-        };
-    }
-
-    // If not found, try singular form (for plurals)
+    // Try the exact word first, then the singular form (for plurals).
+    const keysToTry = [normalizedFood];
     const singularForm = normalizePlural(normalizedFood);
-
-    // Only try singular if it's different from the original
     if (singularForm !== normalizedFood) {
-        // Check Halal with singular
-        if (halalDatabase.halal[singularForm]) {
-            return {
-                status: 'halal',
-                food: foodItem,
-                reason: halalDatabase.halal[singularForm].reason,
-                details: halalDatabase.halal[singularForm].details || null
-            };
-        }
+        keysToTry.push(singularForm);
+    }
 
-        // Check Haram with singular
-        if (halalDatabase.haram[singularForm]) {
-            return {
-                status: 'haram',
-                food: foodItem,
-                reason: halalDatabase.haram[singularForm].reason,
-                details: halalDatabase.haram[singularForm].details || null
-            };
-        }
-
-        // Check Mushbooh with singular
-        if (halalDatabase.mushbooh[singularForm]) {
-            return {
-                status: 'mushbooh',
-                food: foodItem,
-                reason: halalDatabase.mushbooh[singularForm].reason,
-                details: halalDatabase.mushbooh[singularForm].details || null
-            };
+    for (const key of keysToTry) {
+        for (const status of ['halal', 'haram', 'mushbooh']) {
+            const entry = lookupFood(status, key);
+            if (entry) {
+                return {
+                    status: status,
+                    food: foodItem,
+                    reason: entry.reason,
+                    details: entry.details || null
+                };
+            }
         }
     }
 
@@ -1020,4 +1030,3 @@ function checkHalalStatus(foodItem) {
         details: 'Common haram ingredients to watch for: Pork and derivatives, Alcohol, Non-zabiha meat, Gelatin (unless halal-certified), Carmine/E120, Animal-derived enzymes or emulsifiers. When in doubt, avoid or seek halal certification.'
     };
 }
-

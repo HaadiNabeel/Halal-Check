@@ -50,7 +50,11 @@ function displayResult(result) {
 
     // Update details if available
     if (details) {
-        resultDetails.innerHTML = `<strong>Additional Information:</strong><br>${details}`;
+        // Built with textContent (not innerHTML) so text is never run as code
+        resultDetails.replaceChildren();
+        const heading = document.createElement('strong');
+        heading.textContent = 'Additional Information:';
+        resultDetails.append(heading, document.createElement('br'), details);
         resultDetails.style.display = 'block';
     } else {
         resultDetails.style.display = 'none';
@@ -126,23 +130,37 @@ function showSuggestion(originalInput, suggestion) {
     resultStatusBadge.textContent = 'Not Found';
     resultStatusBadge.className = 'result-status-badge mushbooh';
 
-    // Update explanation with suggestion
-    resultExplanation.innerHTML = `
-        We couldn't find "<strong>${originalInput}</strong>" in our database.<br><br>
-        Did you mean "<strong>${suggestion}</strong>"?
-    `;
+    // Update explanation with suggestion.
+    // Everything here is built with textContent instead of innerHTML, because
+    // originalInput is whatever the user typed and must never be run as HTML.
+    const notFound = document.createElement('strong');
+    notFound.textContent = originalInput;
+    const suggested = document.createElement('strong');
+    suggested.textContent = suggestion;
+    resultExplanation.replaceChildren(
+        'We couldn\'t find "', notFound, '" in our database.',
+        document.createElement('br'), document.createElement('br'),
+        'Did you mean "', suggested, '"?'
+    );
 
     // Create suggestion buttons
-    resultDetails.innerHTML = `
-        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
-            <button class="suggestion-yes-button" id="suggestion-yes-button" style="flex: 1; min-width: 200px;">
-                Yes, check "${suggestion}"
-            </button>
-            <button class="suggestion-no-button" id="suggestion-no-button" style="flex: 1; min-width: 200px;">
-                That's not what I said
-            </button>
-        </div>
-    `;
+    const buttonRow = document.createElement('div');
+    buttonRow.style.cssText = 'display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;';
+
+    const yesButton = document.createElement('button');
+    yesButton.className = 'suggestion-yes-button';
+    yesButton.id = 'suggestion-yes-button';
+    yesButton.style.cssText = 'flex: 1; min-width: 200px;';
+    yesButton.textContent = `Yes, check "${suggestion}"`;
+
+    const noButton = document.createElement('button');
+    noButton.className = 'suggestion-no-button';
+    noButton.id = 'suggestion-no-button';
+    noButton.style.cssText = 'flex: 1; min-width: 200px;';
+    noButton.textContent = "That's not what I said";
+
+    buttonRow.append(yesButton, noButton);
+    resultDetails.replaceChildren(buttonRow);
     resultDetails.style.display = 'block';
 
     // Show results section
@@ -154,9 +172,6 @@ function showSuggestion(originalInput, suggestion) {
     }, 100);
 
     // Add event listeners to suggestion buttons
-    const yesButton = document.getElementById('suggestion-yes-button');
-    const noButton = document.getElementById('suggestion-no-button');
-
     yesButton.addEventListener('click', () => {
         // Check the suggested item
         const result = checkHalalStatus(suggestion);
