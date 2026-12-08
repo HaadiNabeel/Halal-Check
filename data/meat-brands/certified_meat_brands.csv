@@ -1,0 +1,140 @@
+brand,match_key,company_type,certifier,verdict,display_label,note,evidence_url,last_checked
+Crescent Foods,crescent foods,retail brand,HMS,likely_zabiha,Likely zabiha (unconfirmed),On HMS's certified list (several plants). Markets 'Halal Hand-Cut' chicken.,https://hmsusa.org/certified-detail/crescent-foods,2026-12-07
+Emir Halal Foods,emir halal foods,retail brand,HMS,likely_zabiha,Likely zabiha (unconfirmed),"On HMS's certified list (chicken, lamb, beef, turkey).",https://hmsusa.org/certified-detail/emir-halal-foods,2026-12-07
+K&N's,k&n s,retail brand,HMS,check_label,Depends on the product: check the package,HMS covers only K&N's products that carry the HMS logo.,https://hmsusa.org/certified-detail/kns-foods-usa-products-carrying-hms-logo-only,2026-12-07
+Midamar,midamar,retail brand,Islamic Services of America (mainly),check_label,Depends on the product: check the package,Brand FAQ: all beef is hand-cut zabiha; poultry that isn't zabiha says 'This product is mechanically slaughtered' on the label. Stunning not mentioned.,https://midamarhalal.com/pages/faq,2026-12-07
+Al Safa,al safa,retail brand,IFANCC (Canada),not_confirmed,"Halal claimed, zabiha not confirmed",Brand says products are '100% hand-slaughtered'. Stunning not mentioned.,https://www.alsafahalal.com/certified-halal/,2026-12-07
+Zabiha Halal,zabiha halal,retail brand,CHFCA and HMO (Canada),not_zabiha,Not zabiha (machine slaughter or stunning),Brand's own process page describes 'machine and gas stunning'. The name 'Zabiha' does not mean hand slaughter here.,https://www.zabihahalal.com/halal-process/,2026-12-07
+Saffron Road,saffron road,retail brand,IFANCA,not_confirmed,"Halal claimed, zabiha not confirmed",Slaughter and stunning method not published.,,2026-12-07
+Nema Halal,nema halal,retail brand,ICNA and others,not_confirmed,"Halal claimed, zabiha not confirmed",Slaughter and stunning method not published.,,2026-12-07
+Yay Nuts,yay nuts,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, New York NY",https://hmsusa.org/certified-detail/yay-nuts,2026-12-07
+Bengal Halal Meat Farm,bengal halal meat farm,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Moscow PA",https://hmsusa.org/certified-detail/bengal-halal-meat-farm,2026-12-07
+Lahori Delight (Plant ID 940),lahori delight,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Skokie IL",https://hmsusa.org/certified-detail/lahori-delight-plant-id-940,2026-12-07
+Gridley Beef,gridley beef,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Harrisburg PA",https://hmsusa.org/certified-detail/gridley-beef,2026-12-07
+Hamza Slaughterhouse,hamza slaughterhouse,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Schoharie NY",https://hmsusa.org/certified-detail/hamza-slaughterhouse,2026-12-07
+Trenton Halal Packing,trenton halal packing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Trenton NJ",https://hmsusa.org/certified-detail/trenton-halal-packing,2026-12-07
+Georgia Meats,georgia meats,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Comer GA",https://hmsusa.org/certified-detail/georgia-meats,2026-12-07
+HMS Zabiha Depot,hms zabiha depot,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Chicago IL",https://hmsusa.org/certified-detail/hms-zabiha-depot,2026-12-07
+Dumpling Ninja,dumpling ninja,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/dumpling-ninja,2026-12-07
+TallowRise,tallowrise,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/tallow-rise,2026-12-07
+YUNUS HALAL MEAT,yunus halal meat,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Conyers GA",https://hmsusa.org/certified-detail/yunus-halal-meat,2026-12-07
+Chicago Prime Supply,chicago prime supply,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Calumet City IL",https://hmsusa.org/certified-detail/chicago-prime-supply,2026-12-07
+Global Food Supplies,global food supplies,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Dallas TX",https://hmsusa.org/certified-detail/texas-hand-slaughter-halal-meat,2026-12-07
+Al Furqan Traders,al furqan traders,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Chicago IL",https://hmsusa.org/certified-detail/al-furqan-traders,2026-12-07
+Red Meat,red meat,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor,  IL",https://hmsusa.org/certified-detail/red-meat,2026-12-07
+Pennsylvania Poultry Farms,pennsylvania poultry farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Turbotville PA",https://hmsusa.org/certified-detail/pennsylvania-poultry-farms,2026-12-07
+Sufia Roots,sufia roots,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/sufia-roots,2026-12-07
+Happy Halal Meats,happy halal meats,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Willmar MN",https://hmsusa.org/certified-detail/happy-halal-meats,2026-12-07
+FRESH HALAL MEAT,fresh halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, St. Louis MO",https://hmsusa.org/certified-detail/fres-halal-meat,2026-12-07
+Levant Pizza,levant pizza,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/levant-pizza,2026-12-07
+Al Fajr Halal Slaughterhouse,al fajr halal slaughterhouse,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Palatine Bridge NY",https://hmsusa.org/certified-detail/al-fajr-halal-slaughterhouse,2026-12-07
+HALAL WAY 79,halal way 79,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Burbank IL",https://hmsusa.org/certified-detail/halal-way-79,2026-12-07
+HNI FOODS,hni foods,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Afton MN",https://hmsusa.org/certified-detail/hni-foods,2026-12-07
+Prairie Meats,prairie meats,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Olivia MN",https://hmsusa.org/certified-detail/prairie-meats,2026-12-07
+Al-Saeed Zabiha Halal Poultry,al saeed zabiha halal poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Fowlerville MI",https://hmsusa.org/certified-detail/al-saeed-zabiha-halal-poultry,2026-12-07
+Alif Meat Packing,alif meat packing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Lehighton PA",https://hmsusa.org/certified-detail/alif-meat-packing,2026-12-07
+Samsons Bone Broth,samsons bone broth,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/samsons-bone-broth,2026-12-07
+HUSSAINI HOMESTEAD,hussaini homestead,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Stoughton WI",https://hmsusa.org/certified-detail/hussaini-homestead,2026-12-07
+Meat & Dough (Products with HMS Logo Only),meat & dough,processor,HMS,check_label,Depends on the product: check the package,HMS processor; only products with the HMS logo,https://hmsusa.org/certified-detail/meat-dough-products-with-hms-logo-only,2026-12-07
+Prime Distribution,prime distribution,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Indianapolis IN",https://hmsusa.org/certified-detail/prime-distribution,2026-12-07
+Texas All Grass-Fed,texas all grass fed,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Sealy TX",https://hmsusa.org/certified-detail/texas-all-grass-fed,2026-12-07
+The Halal Distributor,the halal distributor,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Hanover Park IL",https://hmsusa.org/certified-detail/the-halal-distributor,2026-12-07
+Tempura,tempura,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/tempura-,2026-12-07
+Al Noor,al noor,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/al-noor-,2026-12-07
+Halalicious Foods,halalicious foods,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor,  AZ",https://hmsusa.org/certified-detail/halalicious-foods-,2026-12-07
+Crescent Food,crescent food,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Chicago IL",https://hmsusa.org/certified-detail/crescent-food-,2026-12-07
+Bismillah Live Poultry,bismillah live poultry,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Paterson NJ",https://hmsusa.org/certified-detail/bismillah-live-poultry,2026-12-07
+Umma Brothers,umma brothers,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS distributor,https://hmsusa.org/certified-detail/umma-brothers,2026-12-07
+Chawdhury Farm & Meat Processing,chawdhury farm & meat processing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Moscow PA",https://hmsusa.org/certified-detail/chawdhury-farm-meat-processing,2026-12-07
+Pinn Oak Farms,pinn oak farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, DELAVAN WI",https://hmsusa.org/certified-detail/pinn-oak-farms,2026-12-07
+Zbest Foods,zbest foods,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Everett MA",https://hmsusa.org/certified-detail/zbest-foods,2026-12-07
+"Fresh & Fresh, Al Azeem (Plant ID 940)",fresh & fresh al azeem,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/fresh-fresh-al-azeem,2026-12-07
+Lil Hala Baby Food,lil hala baby food,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/lil-hala-baby-food,2026-12-07
+Halalables Meal Kit,halalables meal kit,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/halalables-meal-kit,2026-12-07
+Ali Traders Inc.,ali traders,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Schaumburg IL",https://hmsusa.org/certified-detail/ali-traders-inc,2026-12-07
+Taqwa Farms,taqwa farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse,  IL",https://hmsusa.org/certified-detail/taqwa-farms,2026-12-07
+Transylvania Meat Co,transylvania meat,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/transylvania-meat-co,2026-12-07
+KGN Farms,kgn farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Kempton IL",https://hmsusa.org/certified-detail/kgn-farms,2026-12-07
+Faith Meats,faith meats,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/faith-meats,2026-12-07
+Orange Grove Market (Slaughter House & Distributor),orange grove market,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse,  CA",https://hmsusa.org/certified-detail/orange-grove-market-slaughter-house-distributor,2026-12-07
+TAIBA FARMS,taiba farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, CONYERS GA",https://hmsusa.org/certified-detail/taiba-farms,2026-12-07
+We Got Meat Farms,we got meat farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Coshocton OH",https://hmsusa.org/certified-detail/we-got-meat-farms,2026-12-07
+Buckeye Butcher,buckeye butcher,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Buckeye AZ",https://hmsusa.org/certified-detail/buckeye-butcher,2026-12-07
+Creek Ranch,creek ranch,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse,  TX",https://hmsusa.org/certified-detail/creek-ranch,2026-12-07
+Najaf Halal Meat Company,najaf halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Friendsville PA",https://hmsusa.org/certified-detail/najaf-halal-meat-company,2026-12-07
+Legacy Agricultural Farms,legacy agricultural farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Hempstead TX",https://hmsusa.org/certified-detail/legacy-agricultural-farms,2026-12-07
+Bartella Farms,bartella farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Leaf River IL",https://hmsusa.org/certified-detail/bartella-farms,2026-12-07
+Imperial Farms,imperial farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Sumerduck VA",https://hmsusa.org/certified-detail/imperial-farms,2026-12-07
+Mezban,mezban,processor,HMS,not_certified,Not currently certified,HMS processor; status: revoked,https://hmsusa.org/certified-detail/mezban,2026-12-07
+New Hira Farms,new hira farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Tomball TX",https://hmsusa.org/certified-detail/new-hira-farms,2026-12-07
+NC HALAL MEAT CO.,nc halal meat,slaughterhouse,HMS,not_certified,Not currently certified,"HMS slaughterhouse, Mount Olive NC; status: expired",https://hmsusa.org/certified-detail/nc-halal-meat-co,2026-12-07
+Samit & Sajid Qurbani House,samit & sajid qurbani house,slaughterhouse,HMS,not_certified,Not currently certified,"HMS slaughterhouse,  MI; status: expired",https://hmsusa.org/certified-detail/samit-sajid-qurbani-house,2026-12-07
+Hyndman Halal Meat,hyndman halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Hyndman PA",https://hmsusa.org/certified-detail/hyndman-halal-meat,2026-12-07
+K&N’S FOODS USA (Products Carrying HMS Logo Only),k&n s foods usa,processor,HMS,check_label,Depends on the product: check the package,HMS processor; only products with the HMS logo,https://hmsusa.org/certified-detail/kns-foods-usa-products-carrying-hms-logo-only,2026-12-07
+Jerusalem Farms,jerusalem farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, FRANKFORT IL",https://hmsusa.org/certified-detail/jerusalem-farms,2026-12-07
+Baraka Halal,baraka halal,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Remington IN",https://hmsusa.org/certified-detail/baraka-halal,2026-12-07
+Minnesota Halal Meat,minnesota halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, GENEVA MN",https://hmsusa.org/certified-detail/minnesota-halal-meat,2026-12-07
+Valley Meat Packing Corp,valley meat packing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Newark NY",https://hmsusa.org/certified-detail/valley-meat-packing-corp,2026-12-07
+Al Noor Halal Poultry,al noor halal poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Brooklyn NY",https://hmsusa.org/certified-detail/al-noor-halal-poultry,2026-12-07
+Star Packing,star packing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Saint Louis MO",https://hmsusa.org/certified-detail/star-packing,2026-12-07
+Capital Meats,capital meats,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, BERTRAM TX",https://hmsusa.org/certified-detail/capital-meats,2026-12-07
+Deccan Meats,deccan meats,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Trenton TX",https://hmsusa.org/certified-detail/deccan-meats,2026-12-07
+Harb's Farm Halal Meat Packing,harb s farm halal meat packing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Stamford NY",https://hmsusa.org/certified-detail/harbs-farm-halal-meat-packing,2026-12-07
+LABELLE FARMS INC,labelle farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Ferndale NY",https://hmsusa.org/certified-detail/labelle-farms-inc,2026-12-07
+Dillsburg Halal Meat,dillsburg halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Dillsburg PA",https://hmsusa.org/certified-detail/dillsburg-halal-meat,2026-12-07
+Aliyans,aliyans,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/aliyans,2026-12-07
+Al Kawthar Poultry Inc.,al kawthar poultry,slaughterhouse,HMS,not_certified,Not currently certified,"HMS slaughterhouse,  PA; status: suspended",https://hmsusa.org/certified-detail/al-kawthar-poultry-inc,2026-12-07
+Locust Point Farms,locust point farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Elkton MD",https://hmsusa.org/certified-detail/locust-point-farms,2026-12-07
+Al Meezan Poultry,al meezan poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Westminster VT",https://hmsusa.org/certified-detail/al-meezan-poultry,2026-12-07
+Chickasha Meat Company,chickasha meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Chickasha OK",https://hmsusa.org/certified-detail/chickasha-meat-company,2026-12-07
+Yaman Halal Meat,yaman halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Ector TX",https://hmsusa.org/certified-detail/yaman-halal-meat,2026-12-07
+Midwest Zabiha Halal,midwest zabiha halal,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Union IL",https://hmsusa.org/certified-detail/midwest-zabiha-halal,2026-12-07
+US Halal Meat,us halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Sherman TX",https://hmsusa.org/certified-detail/us-halal-meat,2026-12-07
+Herscher Al Bawadi Halal Meat Locker,herscher al bawadi halal meat locker,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Herscher IL",https://hmsusa.org/certified-detail/herscher-al-bawadi-halal-meat-locker,2026-12-07
+Corfu Foods (Plant 1614),corfu foods,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/corfu-foods-plant-1614,2026-12-07
+Halal Live Chicken,halal live chicken,slaughterhouse,HMS,not_certified,Not currently certified,"HMS slaughterhouse, Hamtramck MI; status: expired",https://hmsusa.org/certified-detail/halal-live-chicken,2026-12-07
+Great Lakes Poultry,great lakes poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, La Porte IN",https://hmsusa.org/certified-detail/great-lakes-poultry,2026-12-07
+Chaudhry Halal Meats,chaudhry halal meats,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Siler City NC",https://hmsusa.org/certified-detail/chaudhry-halal-meats,2026-12-07
+Billydoe Meats (Plant 46262),billydoe meats,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Hoffman Estates IL",https://hmsusa.org/certified-detail/billydoe-meats-plant-46262,2026-12-07
+MILLS COUNTY MEAT COMPANY,mills county meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Goldthwaite TX",https://hmsusa.org/certified-detail/mills-county-meat-company,2026-12-07
+Halal Meat Slaughterhouse,halal meat slaughterhouse,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Norwood NC",https://hmsusa.org/certified-detail/halal-meat-slaughterhouse,2026-12-07
+Superior Farms (M-2800),superior farms,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Dixon CA",https://hmsusa.org/certified-detail/superior-farms-m-2800,2026-12-07
+Fatima Brand,fatima brand,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/fatima-brand,2026-12-07
+Bismillah Halal Live Poultry (NOT VALID FOR WHOLESALE SUPPLY),bismillah halal live poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Woodside NY",https://hmsusa.org/certified-detail/bismillah-halal-live-poultry-not-valid-for-wholesale-supply,2026-12-07
+Mega Meats and Mega Halal Poultry,mega meats and mega halal poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse,  FL",https://hmsusa.org/certified-detail/mega-meats-and-mega-halal-poultry,2026-12-07
+Chicago Live Poultry,chicago live poultry,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Chicago IL",https://hmsusa.org/certified-detail/chicago-live-poultry,2026-12-07
+Harb's Farm,harb s farm,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Blossvale NY",https://hmsusa.org/certified-detail/harbs-farm,2026-12-07
+Al-Maa'edah Zabiha Halal Chicken,al maa edah zabiha halal chicken,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, South Fallsburg NY",https://hmsusa.org/certified-detail/al-maaedah-zabiha-halal-chicken,2026-12-07
+S.I.Bukhari / Waqas Muslim,s i bukhari waqas muslim,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Duvall WA",https://hmsusa.org/certified-detail/sibukhari-waqas-muslim,2026-12-07
+Brewer Livestock & Meat,brewer livestock & meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, North Vernon IN",https://hmsusa.org/certified-detail/brewer-livestock-meat,2026-12-07
+Sky Halal Meats,sky halal meats,slaughterhouse,HMS,not_certified,Not currently certified,"HMS slaughterhouse, New Haven MO; status: revoked",https://hmsusa.org/certified-detail/sky-halal-meats,2026-12-07
+HAL&AL Meats and Provisions,hal&al meats and provisions,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Linden NJ",https://hmsusa.org/certified-detail/halal-meats-and-provisions,2026-12-07
+Al Falah Meats,al falah meats,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Jamaica NY",https://hmsusa.org/certified-detail/al-falah-meats-1,2026-12-07
+Halal Factory,halal factory,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS distributor,https://hmsusa.org/certified-detail/halal-factory,2026-12-07
+Baya Halal Meats,baya halal meats,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Doylesburg PA",https://hmsusa.org/certified-detail/baya-halal-meats,2026-12-07
+DFW Halal Meat,dfw halal meat,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor,  TX",https://hmsusa.org/certified-detail/dfw-halal-meat,2026-12-07
+Wholesale Halal Meat,wholesale halal meat,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Beaverton OR",https://hmsusa.org/certified-detail/wholesale-halal-meat,2026-12-07
+Diyaanaat LLC,diyaanaat,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Lansdale PA",https://hmsusa.org/certified-detail/diyaanaat-llc,2026-12-07
+Mecca Halal Meat INC.,mecca halal meat,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Newark NJ",https://hmsusa.org/certified-detail/mecca-halal-meat-inc,2026-12-07
+Madina Traders Inc.,madina traders,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor,  IL",https://hmsusa.org/certified-detail/madina-traders-inc,2026-12-07
+Zabiha Halal Meat Processors,zabiha halal meat processors,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Addison IL",https://hmsusa.org/certified-detail/zabiha-halal-meat-processors,2026-12-07
+Halal-N-Tayyib Meat Shares,halal n tayyib meat shares,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor,  GA",https://hmsusa.org/certified-detail/halal-n-tayyib-meat-shares,2026-12-07
+Al Forqan,al forqan,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Hickory Hills IL",https://hmsusa.org/certified-detail/al-forqan,2026-12-07
+King Halal,king halal,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, Hickory Hills IL",https://hmsusa.org/certified-detail/king-halal,2026-12-07
+CARNIVOREHOUSE,carnivorehouse,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor,  WA",https://hmsusa.org/certified-detail/carnivorehouse,2026-12-07
+RAHIM SONS HALAL MEAT,rahim sons halal meat,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor, GARLAND TX",https://hmsusa.org/certified-detail/rahim-sons-halal-meat,2026-12-07
+Mairaj Distributors,mairaj distributors,distributor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS distributor,  TX",https://hmsusa.org/certified-detail/mairaj-distributors,2026-12-07
+Just Halal Chicken,just halal chicken,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor,  NY",https://hmsusa.org/certified-detail/just-halal-chicken,2026-12-07
+Westminster Meat Packing Inc,westminster meat packing,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Westminster VT",https://hmsusa.org/certified-detail/westminster-meat-packing-inc,2026-12-07
+AMANA HALAL LLC,amana halal,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/amana-halal-llc,2026-12-07
+Halal Pride Farms,halal pride farms,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, New York City NY",https://hmsusa.org/certified-detail/halal-pride-farms,2026-12-07
+New England Meat Company #21183,new england meat 21183,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor, Stafford Springs CT",https://hmsusa.org/certified-detail/new-england-meat-company-21183,2026-12-07
+"Qasri Hills (All, Chicken Lamb & Beef Processed, Further Processed and Packaged Retail & Wholesale Products)",qasri hills,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),HMS processor,https://hmsusa.org/certified-detail/qasri-hills-all-chicken-lamb-beef-processed-further-processed-and-packaged-retail-wholesale-products,2026-12-07
+"Aziz Halal Plants 44947, 21198",aziz halal plants 44947 21198,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Jamaica NY",https://hmsusa.org/certified-detail/aziz-halal-plants-44947-21198,2026-12-07
+PAPINEAU LOCKER INC. (State Plant 130-00157),papineau locker,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, PAPINEAU IL",https://hmsusa.org/certified-detail/papineau-locker-inc-state-plant-130-00157,2026-12-07
+Olague Farms Meat Packing Inc. (State Plant 23548),olague farms meat packing,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse,  IL",https://hmsusa.org/certified-detail/olague-farms-meat-packing-inc-state-plant-23548,2026-12-07
+King Halal Meats Inc.,king halal meats,processor,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS processor,  IN",https://hmsusa.org/certified-detail/king-halal-meats-inc,2026-12-07
+AV Farm's Halal Transactions (Plant 44801),av farm s halal transactions,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Kinsman IL",https://hmsusa.org/certified-detail/av-farms-halal-transactions-plant-44801,2026-12-07
+Halal Farms USA Inc. (Plant 20263),halal farms usa,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse,  IL",https://hmsusa.org/certified-detail/halal-farms-usa-inc-plant-20263,2026-12-07
+Ihsan Farms Hand Zabiha Plant,ihsan farms hand zabiha plant,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Princess Anne MD",https://hmsusa.org/certified-detail/ihsan-farms-hand-zabiha-plant,2026-12-07
+Badr Halal Meat Plant LLC.,badr halal meat plant,slaughterhouse,HMS,likely_zabiha,Likely zabiha (unconfirmed),"HMS slaughterhouse, Brighton TN",https://hmsusa.org/certified-detail/badr-halal-meat-plant-llc,2026-12-07
